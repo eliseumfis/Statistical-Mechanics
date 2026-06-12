@@ -1,0 +1,531 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{physics}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems,skins}
+
+\geometry{margin=2.5cm}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+
+\newcommand{\kB}{k_{\!B}}
+\newcommand{\Ham}{\mathcal{H}}
+\newcommand{\E}{\mathcal{E}}
+% \Tr is already defined by physics.sty
+\newcommand{\tquad}{\qquad}
+
+\title{\textbf{Capítulo 12: Ensemble Canónico}\\{\large Síntesis profunda basada en Kerson Huang,\\ \textit{Introduction to Statistical Physics} (2001)}}
+\author{Mecánica Estadística -- Prueba 3}
+\date{}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Introducción y motivación}
+
+Hasta ahora hemos trabajado principalmente con el \textbf{ensemble microcanónico}, en el cual la energía del sistema está fija dentro de una tolerancia $\Delta$. Este ensemble es conceptualmente simple y poderoso para sistemas con grados de libertad discretos (donde el cálculo de $\Gamma(E)$ es un problema de combinatoria), pero resulta \textbf{impracticable} para sistemas realistas descritos por un Hamiltoniano continuo, como un gas denso, un líquido o un sólido.
+
+El \textbf{ensemble canónico} surge de la necesidad de un formalismo más manejable: relajamos la condición de energía fija permitiendo que el sistema intercambie energía con un \textbf{baño térmico} (heat reservoir) a temperatura $T$. El sistema y el baño forman un sistema total aislado que se trata en el ensemble microcanónico, pero nosotros nos concentramos únicamente en la distribución de probabilidad del subsistema de interés.
+
+\begin{tcolorbox}[colback=blue!5,colframe=blue!30!black,title=Idea central]
+El ensemble canónico describe un sistema con $N$, $V$, $T$ fijos, en contacto con un baño térmico. Su distribución de probabilidad en el espacio fase es
+\[
+\rho(p,q) \propto e^{-\beta H(p,q)}, \qquad \beta = \frac{1}{\kB T}.
+\]
+\end{tcolorbox}
+
+\section{Recordatorio del ensemble microcanónico}
+
+Como base conceptual, recordemos que en el ensemble microcanónico:
+\begin{itemize}
+  \item Todos los miembros tienen la misma energía $E$ (dentro de $\Delta$).
+  \item La entropía se define por
+  \[
+  S(E) = \kB \ln \Gamma(E),
+  \]
+  donde $\Gamma(E)$ es el número total de estados accesibles.
+  \item La energía interna termodinámica es $U = E$.
+  \item La temperatura se obtiene de
+  \[
+  \frac{1}{T} = \left(\pdv{S}{E}\right)_{N,V}.
+  \]
+\end{itemize}
+Esta formulación vale tanto clásica como cuánticamente.
+
+\section{Ensemble canónico clásico}
+
+\subsection{Sistema + baño térmico}
+
+Consideramos un sistema aislado dividido en dos subsistemas:
+\begin{itemize}
+  \item \textbf{Sistema 1} (pequeño): el que nos interesa.
+  \item \textbf{Sistema 2} (grande): actúa como baño térmico.
+\end{itemize}
+Ambos son macroscópicos, pero $N_2 \gg N_1$ y $E_2 \gg E_1$. Despreciamos las interacciones en la frontera, de modo que el Hamiltoniano total es separable:
+\[
+\Ham(p_1,q_1,p_2,q_2) = \Ham_1(p_1,q_1) + \Ham_2(p_2,q_2),
+\]
+con $N = N_1 + N_2$ y $E = E_1 + E_2$.
+
+\subsection{Distribución de probabilidad}
+
+La probabilidad de que el sistema 1 se encuentre en un elemento $dp_1\,dq_1$ de su espacio fase, independientemente del estado del sistema 2, es
+\[
+\text{Prob} \propto dp_1\,dq_1\; \Gamma_2(E - E_1),
+\]
+donde $\Gamma_2(E_2)$ es el volumen del espacio fase del baño con energía $E_2$. Esto define la función de distribución del sistema 1:
+\[
+\rho_1(p_1,q_1) \propto \Gamma_2(E - \Ham_1(p_1,q_1)).
+\]
+
+Expandimos $\ln \Gamma_2$ alrededor de $E$:
+\[
+\kB \ln \Gamma_2(E - E_1) = S_2(E - E_1) = S_2(E) - E_1 \pdv{S_2}{E} + \cdots
+= S_2(E) - \frac{E_1}{T},
+\]
+donde hemos usado $1/T = \partial S_2/\partial E$. Por tanto,
+\[
+\Gamma_2(E - E_1) \propto e^{-\beta E_1}.
+\]
+
+La densidad de probabilidad para el sistema 1 es entonces
+\[
+\boxed{\rho_1(p_1,q_1) \propto e^{-\beta \Ham_1(p_1,q_1)}},
+\qquad \beta = \frac{1}{\kB T}.
+\]
+
+Eliminamos el subíndice 1 (pues de ahora en adelante sólo nos referimos al sistema pequeño) y obtenemos la distribución canónica:
+\[
+\boxed{\rho(p,q) = \frac{1}{Q_N(T,V)} e^{-\beta H(p,q)}},
+\]
+donde $Q_N$ es la función de partición que normaliza la distribución.
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox{0.8\textwidth}{\centering
+\textbf{Microcanónico:} $N$, $V$, $E$ fijos. \\
+\textbf{Canónico:} $N$, $V$, $T$ fijos. Sistema en contacto con baño térmico.
+}}
+\caption{Representación esquemática de los ensembles microcanónico y canónico.}
+\end{figure}
+
+\subsection{Función de partición}
+
+La \textbf{función de partición canónica} se define como
+\[
+\boxed{Q_N(T,V) = \frac{1}{h^{3N} N!} \int dp\,dq\; e^{-\beta H(p,q)}}.
+\]
+
+Aquí:
+\begin{itemize}
+  \item $dp = d^{3N}p$, $dq = d^{3N}q$, y la integral en $d^{3N}q$ se extiende al volumen $V$.
+  \item El factor $h^{3N}$ hace $Q_N$ adimensional, suministrando la celda elemental $h$ en el espacio fase.
+  \item El factor $N!$ es el \textbf{conteo correcto de Boltzmann} (correct Boltzmann counting), que corrige la indistinguibilidad de las partículas en mecánica cuántica.
+\end{itemize}
+
+Toda la información termodinámica se obtiene de $Q_N$.
+
+\section{Conexión con la termodinámica}
+
+\subsection{Energía interna}
+
+La energía interna termodinámica es el promedio de ensemble del Hamiltoniano:
+\[
+U = \langle H \rangle = \frac{\int dp\,dq\; H e^{-\beta H}}{\int dp\,dq\; e^{-\beta H}}
+= -\pdv{\ln Q_N}{\beta}.
+\]
+
+\subsection{Energía libre de Helmholtz}
+
+La conexión fundamental es
+\[
+\boxed{Q_N(T,V) = e^{-\beta A(V,T)}},
+\qquad\text{o equivalentemente}\qquad
+\boxed{A(V,T) = -\kB T \ln Q_N(T,V)}.
+\]
+
+Para demostrarlo, escribimos
+\[
+\frac{1}{h^{3N}N!} \int dp\,dq\; e^{-\beta[H(p,q)-A]} = 1.
+\]
+Derivando respecto a $\beta$:
+\[
+-\int dp\,dq\; [H - A] e^{-\beta[H-A]} + \int dp\,dq\; e^{-\beta[H-A]} \left(-\beta \pdv{A}{\beta}\right) = 0.
+\]
+El primer término da $-(U - A)$, y la integral del segundo es simplemente $-\beta \,\partial A/\partial\beta$. Por tanto,
+\[
+A - U - \beta \pdv{A}{\beta} = 0 \quad\Longrightarrow\quad
+A - T \pdv{A}{T} = U.
+\]
+
+Esto es consistente con las relaciones termodinámicas
+\[
+U = A + TS,\qquad S = -\left(\pdv{A}{T}\right)_{V,N},
+\]
+confirmando que $A$ así definida es la energía libre de Helmholtz.
+
+\subsection{Relaciones termodinámicas}
+
+A partir de $A(V,T)$ obtenemos todas las funciones de estado:
+\begin{align*}
+  S &= -\left(\pdv{A}{T}\right)_{V,N}, \\
+  P &= -\left(\pdv{A}{V}\right)_{T,N}, \\
+  \mu &= \left(\pdv{A}{N}\right)_{T,V}.
+\end{align*}
+
+\section{Fluctuaciones de energía}
+
+En el ensemble canónico los sistemas tienen diferentes energías que fluctúan alrededor del valor medio $U$. La fluctuación cuadrática media es
+\[
+\langle H^2 \rangle - \langle H \rangle^2
+= \frac{\int dp\,dq\; H^2 e^{-\beta H}}{Q_N} - \left(\frac{\int dp\,dq\; H e^{-\beta H}}{Q_N}\right)^2.
+\]
+
+Derivando $U = -\partial \ln Q_N / \partial \beta$ respecto a $\beta$:
+\[
+-\pdv{U}{\beta} = \langle H^2 \rangle - \langle H \rangle^2.
+\]
+
+Usando la regla de la cadena,
+\[
+-\pdv{U}{\beta} = \kB T^2 \pdv{U}{T} = \kB T^2 C_V.
+\]
+
+Por tanto,
+\[
+\boxed{\langle H^2 \rangle - \langle H \rangle^2 = \kB T^2 C_V}.
+\]
+
+\begin{tcolorbox}[colback=yellow!5,colframe=yellow!30!black,title=Normalidad de las fluctuaciones]
+Para sistemas macroscópicos, $\langle H \rangle \sim N$ y $C_V \sim N$. El miembro izquierdo de la ecuación anterior es de orden $N$, mientras que $\langle H \rangle^2$ es de orden $N^2$. Por tanto,
+\[
+\frac{\sqrt{\langle H^2 \rangle - \langle H \rangle^2}}{\langle H \rangle} \sim \frac{1}{\sqrt{N}} \xrightarrow{N\to\infty} 0.
+\]
+
+Esto significa que las \textbf{fluctuaciones de energía son normales} y se vuelven despreciables en el límite termodinámico, garantizando la equivalencia entre los ensembles canónico y microcanónico cuando $N\to\infty$.
+\end{tcolorbox}
+
+\section{Minimización de la energía libre}
+
+Un principio fundamental de la termodinámica afirma que un sistema a $V$, $T$ fijos busca el estado de \textbf{mínima energía libre}. Podemos derivarlo del ensemble canónico.
+
+Reescribimos la función de partición como integral sobre la energía:
+\[
+Q_N(V,T) = \frac{1}{h^{3N}N!} \int dp\,dq\; e^{-\beta H}
+= \int dE\; e^{-\beta E} \left[ \frac{1}{h^{3N}N!} \int dp\,dq\; \delta(H - E) \right].
+\]
+
+La integral entre corchetes es la \textbf{densidad de estados} $\omega(E)$, relacionada con la entropía por
+\[
+S(E) = \kB \ln \omega(E).
+\]
+
+Entonces,
+\[
+Q_N(V,T) = \int dE\; \omega(E) e^{-\beta E}
+= \int dE\; e^{-\beta [E - T S(E)]}
+= \int dE\; e^{-\beta A(E)},
+\]
+donde $A(E) = E - T S(E)$ es la energía libre como función de $E$ (no en equilibrio).
+
+\subsection{Punto de máxima contribución}
+
+El integrando $e^{-\beta A(E)}$ está dominado por el valor de $E$ que minimiza $A(E)$. La condición de mínimo es
+\[
+\left.\pdv{A}{E}\right|_{E=\bar E} = 1 - T \left.\pdv{S}{E}\right|_{E=\bar E} = 0
+\quad\Longrightarrow\quad
+\left.\pdv{S}{E}\right|_{E=\bar E} = \frac{1}{T}.
+\]
+
+Esta es precisamente la relación termodinámica que define la temperatura.
+
+La segunda derivada en el mínimo es
+\[
+\left.\pdv[2]{A}{E}\right|_{E=\bar E}
+= -T \left.\pdv[2]{S}{E}\right|_{E=\bar E}
+= \frac{1}{T C_V} > 0,
+\]
+confirmando que es un mínimo (no un máximo).
+
+\subsection{Aproximación gaussiana}
+
+Expandimos $A(E)$ alrededor del mínimo:
+\[
+A(E) = A(\bar E) + \frac{1}{2} \frac{1}{T C_V} (E - \bar E)^2 + \cdots
+\]
+
+La función de partición se factoriza:
+\[
+Q_N(V,T) = e^{-\beta A(\bar E)} \int dE\; \exp\left[-\frac{(E - \bar E)^2}{2 \kB T^2 C_V}\right].
+\]
+
+Extendiendo los límites de integración a $\pm\infty$ (válido en el límite termodinámico),
+\[
+Q_N(V,T) = e^{-\beta A(\bar E)} \sqrt{2\pi \kB T^2 C_V}.
+\]
+
+Tomando logaritmo,
+\[
+\ln Q_N = -\beta A(\bar E) + \frac{1}{2} \ln(2\pi \kB T^2 C_V).
+\]
+
+El primer término es de orden $V$, mientras que el segundo es de orden $\ln N$. En el límite termodinámico ($V\to\infty$, $N\to\infty$ con $N/V$ constante), el segundo término es despreciable, y obtenemos
+\[
+\boxed{A(V,T) = \min_E [E - T S(E)]}.
+\]
+
+\begin{tcolorbox}[colback=green!5,colframe=green!30!black,title=Significado físico]
+La energía libre de Helmholtz $A$ es el mínimo de $E - TS$ sobre todas las energías posibles. El sistema ``elige'' la energía $\bar E$ que minimiza $A$, y las fluctuaciones alrededor de ese mínimo son de orden $1/\sqrt{N}$.
+\end{tcolorbox}
+
+\section{Gas ideal clásico}
+
+Ilustramos el ensemble canónico con el gas ideal. El Hamiltoniano es
+\[
+H = \sum_{i=1}^N \frac{p_i^2}{2m}.
+\]
+
+\subsection{Cálculo de la función de partición}
+
+\[
+Q_N(T,V) = \frac{1}{h^{3N} N!} \int d^{3N}q \int d^{3N}p\;
+\exp\left(-\beta \sum_{i=1}^N \frac{p_i^2}{2m}\right).
+\]
+
+La integral sobre cada $q_i$ da $V$, y la integral gaussiana sobre cada $p_i$ da $(2\pi m / \beta)^{1/2}$. Por tanto,
+\[
+Q_N(T,V) = \frac{V^N}{h^{3N} N!} \left( \frac{2\pi m}{\beta} \right)^{3N/2}
+= \frac{1}{N!} \left( \frac{V}{\lambda^3} \right)^N,
+\]
+donde
+\[
+\boxed{\lambda = \frac{h}{\sqrt{2\pi m \kB T}}}
+\]
+es la \textbf{longitud de onda térmica} (thermal wavelength).
+
+\subsection{Energía libre}
+
+\[
+A(V,T) = -\kB T \ln Q_N
+= -\kB T \left[ N \ln\left( \frac{V}{\lambda^3} \right) - \ln N! \right].
+\]
+
+Usando Stirling ($\ln N! \simeq N\ln N - N$):
+\[
+\boxed{A(V,T) = N\kB T \left[ \ln(n\lambda^3) - 1 \right]},
+\qquad n = \frac{N}{V}.
+\]
+
+\subsection{Ecuación de Sackur--Tetrode}
+
+La entropía se obtiene derivando:
+\[
+S = -\left( \pdv{A}{T} \right)_{V,N}
+= N\kB \left[ \frac{5}{2} - \ln(n\lambda^3) \right].
+\]
+
+Más explícitamente,
+\[
+\boxed{\frac{S}{N\kB} = \frac{5}{2} + \ln\left[ \frac{V}{N} \left( \frac{4\pi m}{3h^2} \frac{U}{N} \right)^{3/2} \right]},
+\]
+o en términos de $T$:
+\[
+\frac{S}{N\kB} = \frac{5}{2} + \ln\left[ \frac{V}{N\lambda^3} \right].
+\]
+
+Esta es la \textbf{ecuación de Sackur--Tetrode}, que corrige los defectos del resultado termodinámico clásico (Sección 2.8 de Huang) al incluir el conteo correcto de Boltzmann ($N!$) y la constante cuántica $h$.
+
+\subsection{Potencial químico}
+
+\[
+\mu = \left( \pdv{A}{N} \right)_{T,V}
+= \kB T \ln(n\lambda^3).
+\]
+
+\section{Ensemble cuántico}
+
+\subsection{Descripción general}
+
+En mecánica cuántica, un sistema se describe por una función de onda compleja con una fase, que no tiene análogo clásico. En la definición de un ensemble cuántico, las \textbf{fases relativas} de las funciones de onda se consideran números aleatorios. En la práctica, esto significa que no hay interferencia cuántica entre dos miembros diferentes del ensemble.
+
+Consideramos un sistema cuántico con función de onda instantánea $\Psi(x,X,t)$, donde $x$ son las coordenadas del sistema y $X$ las del entorno (baño térmico). Expandimos en autoestados del Hamiltoniano del sistema:
+\[
+H \psi_n(x) = E_n \psi_n(x),
+\]
+\[
+\Psi(x,X,t) = \sum_n c_n(X,t) \psi_n(x),
+\qquad \sum_n |c_n|^2 = 1.
+\]
+
+\subsection{Hipótesis de fase aleatoria}
+
+El valor de expectación de un observable $O$ es
+\[
+\langle \Psi, O\Psi \rangle = \sum_{m,n} c_m^* c_n O_{mn}.
+\]
+
+El promedio térmico se obtiene integrando sobre las coordenadas del entorno y promediando temporalmente:
+\[
+\langle O \rangle = \int dX\; \overline{\langle \Psi, O\Psi \rangle}
+= \sum_{m,n} O_{mn} \left[ \int dX\; \overline{c_m^*(X,t) c_n(X,t)} \right].
+\]
+
+La \textbf{hipótesis de fase aleatoria} postula que
+\[
+\boxed{\int dX\; \overline{c_m^*(X,t) c_n(X,t)} = 0 \quad \text{si } m \neq n}.
+\]
+
+La fase de $c_n(X,t)$ es extremadamente sensible al entorno; cambia en múltiplos grandes de $2\pi$ ante mínimas variaciones de $X$ y $t$, por lo que en promedio se cancela. Esto implica que no hay coherencia entre diferentes autoestados de energía.
+
+\subsection{Matriz densidad}
+
+El promedio térmico se reduce a
+\[
+\langle O \rangle = \sum_n p_n O_{nn},
+\qquad p_n = \int dX\, \overline{|c_n(X,t)|^2},
+\]
+donde $p_n$ es la probabilidad relativa de encontrar el sistema en el $n$-ésimo autoestado de energía.
+
+Definimos el \textbf{operador densidad} (o matriz densidad) $\rho$ como un operador diagonal en la base de energía:
+\[
+\langle n | \rho | m \rangle = \delta_{nm} p_n.
+\]
+
+En términos de $\rho$, el promedio térmico es
+\[
+\boxed{\langle O \rangle = \frac{\Tr(\rho O)}{\Tr \rho}}.
+\]
+
+Esta fórmula es independiente de la representación matricial: tiene el mismo valor en cualquier base, incluso aquéllas en las que $\rho$ no es diagonal.
+
+\section{Función de partición cuántica}
+
+\subsection{Definición}
+
+En el ensemble canónico, la probabilidad de cada estado es
+\[
+p_n = e^{-\beta E_n},
+\]
+de modo que el operador densidad es
+\[
+\rho = e^{-\beta H}.
+\]
+
+La función de partición cuántica se define como
+\[
+\boxed{Q_N(T,V) = \Tr e^{-\beta H}},
+\]
+donde la traza se extiende sobre todos los estados cuyas funciones de onda satisfacen las condiciones de frontera especificadas, con la simetría correcta dictada por la estadística de las partículas (simetría para bosones, antisimetría para fermiones).
+
+\subsection{Energía interna y energía libre}
+
+La energía interna es
+\[
+U = \langle H \rangle = \frac{\Tr(H e^{-\beta H})}{\Tr e^{-\beta H}}
+= -\pdv{\ln Q_N}{\beta}.
+\]
+
+La energía libre de Helmholtz se obtiene mediante
+\[
+\boxed{e^{-\beta A} = \Tr e^{-\beta H}},
+\qquad\text{o}\qquad
+\boxed{A = -\kB T \ln \Tr e^{-\beta H}}.
+\]
+
+\section{Elección de representación}
+
+La función de partición cuántica es \textbf{independiente de la representación}. Podemos escribir
+\[
+\Tr e^{-\beta H} = \sum_{\alpha} \langle \alpha | e^{-\beta H} | \alpha \rangle,
+\]
+donde $\{ |\alpha \rangle \}$ es cualquier conjunto ortonormal completo de estados que satisfaga las condiciones de frontera y simetrías del sistema:
+\[
+\langle \alpha | \beta \rangle = \delta_{\alpha\beta},
+\qquad \sum_{\alpha} |\alpha \rangle \langle \alpha | = \mathbb{1}.
+\]
+
+Si elegimos $|\alpha\rangle = |n\rangle$ (autoestados de energía), entonces $e^{-\beta H}|n\rangle = e^{-\beta E_n}|n\rangle$ y recuperamos
+\[
+\Tr e^{-\beta H} = \sum_n e^{-\beta E_n}.
+\]
+
+Desde un punto de vista formal, ésta parece la elección natural. Sin embargo, en aplicaciones prácticas los autovalores de $H$ suelen ser desconocidos, y es más conveniente elegir un conjunto $|\alpha\rangle$ apropiado para hacer aproximaciones (por ejemplo, la base de posiciones para la integral de camino de Feynman).
+
+\section{Síntesis y conclusiones}
+
+\subsection{Resumen de resultados fundamentales}
+
+\begin{tcolorbox}[colback=red!5,colframe=red!30!black,title=Formulario del ensemble canónico]
+\begin{align*}
+  \text{Distribución:} &\quad \rho(p,q) = \frac{1}{Q_N} e^{-\beta H(p,q)} \\
+  \text{Función de partición:} &\quad Q_N(T,V) = \frac{1}{h^{3N}N!} \int dp\,dq\, e^{-\beta H} \\
+  \text{Energía libre:} &\quad A = -\kB T \ln Q_N \\
+  \text{Energía interna:} &\quad U = -\partial_\beta \ln Q_N = \kB T^2 \partial_T \ln Q_N \\
+  \text{Entropía:} &\quad S = -\left(\partial A / \partial T\right)_{V,N} \\
+  \text{Presión:} &\quad P = -\left(\partial A / \partial V\right)_{T,N} \\
+  \text{Potencial químico:} &\quad \mu = \left(\partial A / \partial N\right)_{T,V} \\
+  \text{Fluctuaciones:} &\quad \langle H^2 \rangle - \langle H \rangle^2 = \kB T^2 C_V
+\end{align*}
+\end{tcolorbox}
+
+\subsection{Conceptos clave}
+
+\begin{enumerate}
+  \item \textbf{Equivalencia de ensembles:} En el límite termodinámico ($N\to\infty$), las fluctuaciones de energía en el canónico son despreciables ($\sim 1/\sqrt{N}$), por lo que los resultados del canónico y del microcanónico coinciden. Esto justifica usar el ensemble más conveniente para cada problema.
+
+  \item \textbf{Mínimo de energía libre:} El principio de mínima energía libre de Helmholtz a $V,T$ fijos se deriva directamente del ensemble canónico: la función de partición está dominada por el estado que minimiza $A = E - TS$.
+
+  \item \textbf{Papel de $h$ y $N!$:} El factor $h^{3N}$ proporciona la escala natural del espacio fase (celda elemental de Planck), y $N!$ corrige la indistinguibilidad de partículas, haciendo la entropía extensiva y resolviendo la paradoja de Gibbs.
+
+  \item \textbf{Longitud de onda térmica:} $\lambda = h/\sqrt{2\pi m \kB T}$ es la escala de longitud cuántica que emerge naturalmente; el gas ideal clásico es válido cuando $n\lambda^3 \ll 1$.
+
+  \item \textbf{Fases aleatorias:} En el ensemble cuántico, la hipótesis de fase aleatoria destruye las coherencias entre diferentes autoestados de energía, justificando el uso de la matriz densidad diagonal en la base de energía.
+
+  \item \textbf{Generalidad:} El ensemble canónico se aplica a cualquier sistema con $N$, $V$, $T$ fijos, incluyendo gases densos, líquidos, sólidos, sistemas magnéticos, etc. Su versatilidad lo convierte en la herramienta central de la mecánica estadística.
+\end{enumerate}
+
+\subsection{Aplicaciones y extensiones}
+
+El ensemble canónico es el punto de partida para:
+\begin{itemize}
+  \item El \textbf{ensemble gran canónico} (Cap. 13), donde también se permite el intercambio de partículas.
+  \item La \textbf{mecánica estadística de campos} y la \textbf{integral de camino} de Feynman.
+  \item El estudio de \textbf{transiciones de fase} (Cap. 14), usando la función de partición como funcional generador.
+  \item La \textbf{teoría de líquidos} y sistemas interactuantes mediante expansiones en cumulantes y diagramas.
+  \item La \textbf{termodinámica numérica} mediante simulaciones Monte Carlo que muestrean directamente $e^{-\beta H}$.
+\end{itemize}
+
+\section{Problemas ilustrativos}
+
+A continuación se mencionan brevemente algunos problemas del capítulo que ilustran conceptos clave:
+
+\begin{enumerate}
+  \item[\textbf{12.1}] \textit{Defectos en un cristal:} Un cristal perfecto con $N$ sitios y $M$ ubicaciones intersticiales. Se usa el ensemble microcanónico para calcular la entropía y el número promedio de defectos a temperatura $T$. Ilustra el uso de la combinatoria y la equivalencia entre ensembles.
+
+  \item[\textbf{12.2}] \textit{Cadena unidimensional:} Una cadena de $N$ segmentos que pueden apuntar derecha o izquierda. La energía interna no depende de la longitud, pero surge una tensión estadística. Muestra cómo las fuerzas pueden tener origen puramente entrópico.
+
+  \item[\textbf{12.7}] \textit{Gas ideal relativista:} Extensión del gas ideal clásico al caso relativista, con límites no relativista ($\mu \approx mc^2 + \kB T \ln(n\lambda^3)$) y ultrarelativista ($\mu \approx \kB T \ln(n L^3)$ con $L = \hbar c/\kB T$).
+
+  \item[\textbf{12.11}] \textit{Espines no interactuantes:} $N$ espines en un campo magnético. Cálculo de la función de partición, momento magnético promedio y fluctuaciones. Ejemplo simple de un sistema magnético paramagnético.
+\end{enumerate}
+
+\vspace{1cm}
+\begin{tcolorbox}[colback=gray!5,colframe=gray!30!black,title=Nota final]
+El Capítulo 12 de Huang establece el ensemble canónico como la herramienta fundamental para la mecánica estadística de sistemas en equilibrio térmico. Su potencia radica en que transforma un problema de conteo de estados (microcanónico) en un problema de cálculo de integrales y trazas, mucho más manejable analítica y numéricamente. La función de partición $Q_N$ es la ``función generatriz'' de toda la termodinámica del sistema.
+\end{tcolorbox}
+
+\end{document}

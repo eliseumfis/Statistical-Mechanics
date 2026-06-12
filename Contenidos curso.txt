@@ -1,0 +1,76 @@
+################ PRUEBA 1 ################
+
+1) Termodinámica
+
+1.1) Variables de estado y diferenciales
+1.2) Ecuaciones de estado
+1.3) Leyes de la termodinámica
+1.4) Funciones auxiliares
+1.5) Ecuaciones de Maxwell
+1.6) Relación de Gibbs-Duhem
+
+2) Probabilidad
+
+2.1) Permutaciones y combinatorias
+2.2) Definiciones generales
+2.3) Teorema del Límite Central
+
+################ PRUEBA 2 ################
+
+3) Teoría Cinética
+
+3.1) Definiciones
+3.2) Teorema de Liouville
+3.3) Jerarquía Bogoliubov-Born-Green-Kirkwood-Yvon (BBGKY)
+3.4) Ecuación de Boltzmann
+3.5) Teorema H e irreversibilidad
+3.6) Propiedades del Equilibrio
+3.7) Leyes de Conservación
+3.7.1) Conservación de Masa
+3.7.2) Conservación de Momento lineal
+3.7.3) Ondas de Sonido
+3.8) Difusión, conducción, viscosidad y Navier-Stokes
+3.8.1) Difusión
+3.8.2) Conducción de calor
+3.8.3) Viscosidad
+3.8.4) Ecuaciones de Navier Stokes
+
+################ PRUEBA 3 ################
+
+4) Mecánica Estadística Clásica
+4.1) Definiciones
+4.2) Ensemble Micro-Canónico
+4.3) Resultados termodinámicos desde el ensemble micro-canónico
+4.3.1) Ley Cero
+4.3.2) Primero Ley
+4.3.3) Segunda Ley
+4.4) Sistemas de dos niveles
+4.4.1) Temperatura
+4.4.2) Capacidad calorífica
+4.5) Gas ideal
+4.5.1) Entropía Gas Ideal
+4.5.2) Energía interna y capacidad calorífica
+4.5.3) Ecuación de estado
+4.6) Entropía de mezcla y paradoja de Gibbs
+4.6.1) Entropía de mezcla de dos gases distintos
+4.6.2) La paradoja de Gibbs
+4.6.3) Entropía Corregida
+4.6.4) Entropía de mezcla con la corrección de Gibbs
+4.7) Ensemble canónico
+4.7.1) Valor esperado energía
+4.7.2) Relación de la mecánica cuántica: Integral de camino
+4.7.3) Fluctuaciones
+4.8) Ejemplos
+4.8.1) Sistema de 2 niveles
+4.8.2) Gas ideal
+4.9) Ensemble de Gibbs canónico
+4.9.1) Ejemplos: Gas ideal (ensemble isobárico)
+4.9.2) Espines en un campo magnético
+
+5) Mecánica Estadística Cuántica
+5.1) Bosones y Fermiones
+5.2) Gases no interactuantes
+5.2.1) Gas de bose
+5.2.2) Gas de fermi
+5.2.3) Gas de fotones
+5.2.4) Gas de fonones

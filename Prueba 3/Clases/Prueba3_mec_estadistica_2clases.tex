@@ -1,0 +1,678 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{physics}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+
+\geometry{margin=2.2cm}
+\hypersetup{colorlinks=true, linkcolor=blue!45!black, urlcolor=blue!45!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[itemize]{leftmargin=*, itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{leftmargin=*, itemsep=2pt, topsep=3pt}
+
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ddGamma}{\mathrm d\Gamma}
+\newcommand{\Ham}{\mathcal H}
+\newcommand{\OmegaE}{\Omega(E,\vb x)}
+\newcommand{\Om}{\Omega}
+\newcommand{\mean}[1]{\left\langle #1\right\rangle}
+
+\tcbset{
+  colback=blue!3!white,
+  colframe=blue!55!black,
+  boxrule=0.5pt,
+  arc=1.5mm,
+  left=2mm,
+  right=2mm,
+  top=1mm,
+  bottom=1mm
+}
+\newtcolorbox{resultado}{title=Resultado clave,fonttitle=\bfseries}
+\newtcolorbox{comentario}{title=Comentario físico,fonttitle=\bfseries,colback=green!3!white,colframe=green!40!black}
+
+\title{\textbf{Mecánica Estadística Clásica}\\
+\large Resumen, desarrollo y formulario basado en \texttt{mec-estadistica-2clases.pdf}}
+\author{Prueba 3 -- Mecánica Estadística}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section*{Propósito del apunte}
+\addcontentsline{toc}{section}{Propósito del apunte}
+Este documento desarrolla el contenido del material \texttt{mec-estadistica-2clases.pdf}, correspondiente al capítulo de \textbf{Mecánica Estadística Clásica}. Incluye las definiciones, el ensemble microcanónico, la derivación estadística de las leyes termodinámicas, el sistema de dos niveles, el gas ideal clásico y la paradoja de Gibbs.
+
+La idea central es mostrar cómo las propiedades termodinámicas macroscópicas de equilibrio se obtienen desde el conteo de microestados accesibles.
+
+\newpage
+
+\section{Definiciones generales}
+
+\subsection{Qué estudia la mecánica estadística}
+La mecánica estadística es un método probabilístico para estudiar sistemas con un número muy grande de grados de libertad. Su objetivo no es describir exactamente la trayectoria microscópica, sino derivar propiedades de equilibrio macroscópicas desde las leyes microscópicas.
+
+La diferencia conceptual con la teoría cinética es la siguiente:
+\begin{itemize}
+  \item La teoría cinética estudia procesos dinámicos de aproximación al equilibrio.
+  \item La mecánica estadística de equilibrio estudia directamente los estados de equilibrio y sus propiedades promedio.
+\end{itemize}
+
+El teorema de Liouville justifica que el volumen en espacio de fase se conserve bajo la evolución hamiltoniana. Sin embargo, el postulado de igual probabilidad a priori es un supuesto adicional: en equilibrio, todos los microestados accesibles compatibles con un macroestado se toman como igualmente probables.
+
+\subsection{Microestado, macroestado y espacio de fase}
+Un \textbf{microestado} especifica toda la información microscópica del sistema. En mecánica clásica, para $N$ partículas:
+\[
+  \mu=(\vb q_1,\\dots,\vb q_N;\vb p_1,\dots,\vb p_N).
+\]
+Este punto pertenece al espacio de fase de dimensión $6N$.
+
+Un \textbf{macroestado} se especifica por variables macroscópicas. En el material se usa
+\[
+  M=(E,\vb x),
+\]
+donde $E$ es la energía interna y $\vb x$ representa coordenadas generalizadas externas, por ejemplo volumen, longitud, magnetización controlada o variables geométricas.
+
+\begin{comentario}
+El macroestado no identifica un único microestado. Usualmente hay muchísimos microestados compatibles con los mismos valores macroscópicos. La entropía mide precisamente cuántos hay.
+\end{comentario}
+
+\section{Ensemble microcanónico}
+
+\subsection{Sistema aislado}
+Consideremos un sistema mecánico y adiabáticamente aislado. Su energía interna $E$ es constante. Si el Hamiltoniano es $\Ham(\mu)$, los microestados accesibles satisfacen
+\[
+  \Ham(\mu)=E.
+\]
+El conjunto de microestados compatibles con el macroestado $M=(E,\vb x)$ forma el \textbf{ensemble microcanónico}.
+
+\subsection{Postulado de igual probabilidad a priori}
+La distribución microcanónica es uniforme sobre la superficie de energía:
+\[
+  p_{(E,\vb x)}(\mu)=\frac{1}{\Om(E,\vb x)}
+  \begin{cases}
+    1, & \Ham(\mu)=E,\\
+    0, & \text{en otro caso}.
+  \end{cases}
+\]
+Aquí $\Om(E,\vb x)$ representa la medida, área o número de microestados accesibles sobre la superficie de energía constante.
+
+En la práctica, para evitar problemas con superficies de espesor nulo, se toma una capa de energía:
+\[
+  E-\Delta\leq \Ham(\mu)\leq E+\Delta,
+\]
+con $\Delta$ pequeño. Entonces el volumen accesible es aproximadamente una capa delgada en el espacio de fase.
+
+Si $\Om(E)$ crece exponencialmente con $E$, la diferencia entre usar la superficie exacta y una capa fina es despreciable en el límite termodinámico.
+
+\subsection{Entropía microcanónica}
+La entropía se define por la fórmula de Boltzmann:
+\begin{resultado}
+\[
+  S(E,\vb x)=\kB\ln\Om(E,\vb x).
+\]
+\end{resultado}
+
+El factor $\kB$ convierte temperatura en unidades de energía. Si varios sistemas independientes tienen números de microestados $\Om_i$, entonces
+\[
+  \Om_{\mathrm{tot}}=\prod_i\Om_i.
+\]
+Por lo tanto,
+\[
+  S_{\mathrm{tot}}=\kB\ln\Om_{\mathrm{tot}}
+  =\sum_i\kB\ln\Om_i
+  =\sum_i S_i.
+\]
+Así se obtiene la extensividad de la entropía.
+
+\section{Resultados termodinámicos desde el ensemble microcanónico}
+
+\subsection{Ley cero: equilibrio térmico}
+Consideremos dos sistemas en contacto térmico, capaces de intercambiar energía pero con energía total fija:
+\[
+  \bar E=E_1+E_2.
+\]
+Suponiendo interacción despreciable,
+\[
+  \mu=\mu_1\oplus\mu_2,
+  \qquad
+  \Ham(\mu)=\Ham_1(\mu_1)+\Ham_2(\mu_2).
+\]
+
+El número total de microestados accesibles se obtiene sumando sobre todas las particiones posibles de la energía:
+\[
+  \Om(\bar E)=\int\dd E_1\,\Om_1(E_1)\Om_2(\bar E-E_1).
+\]
+Usando $S_i=\kB\ln\Om_i$,
+\[
+  \Om(\bar E)=\int\dd E_1\,
+  \exp\left[\frac{S_1(E_1)+S_2(\bar E-E_1)}{\kB}\right].
+\]
+
+Para sistemas macroscópicos, $S\propto N$, por lo que la integral queda dominada por el máximo del exponente. El equilibrio ocurre en $E_1^*,E_2^*$ tales que
+\[
+  \left(\pdv{S_1}{E_1}\right)_{\vb x_1}
+  =
+  \left(\pdv{S_2}{E_2}\right)_{\vb x_2}.
+\]
+Esto motiva la definición estadística de temperatura:
+\begin{resultado}
+\[
+  \left(\pdv{S}{E}\right)_{\vb x}=\frac{1}{T}.
+\]
+\end{resultado}
+
+Por lo tanto, la condición de equilibrio térmico es
+\[
+  T_1=T_2.
+\]
+
+\subsection{Primera ley}
+Supongamos que las coordenadas generalizadas $\vb x$ cambian reversiblemente en $\dd\vb x$. Si el cambio de energía asociado es
+\[
+  \dd E=\vb J\cdot\dd\vb x + T\dd S,
+\]
+entonces la primera ley toma la forma
+\begin{resultado}
+\[
+  \dd E=T\dd S+\vb J\cdot\dd\vb x.
+\]
+\end{resultado}
+
+Aquí $\vb J$ son las fuerzas generalizadas conjugadas a las coordenadas $\vb x$. En componentes,
+\[
+  \left(\pdv{S}{x_i}\right)_E=-\frac{J_i}{T}.
+\]
+
+Si $x=V$, la forma usual se obtiene con $J=-P$ o con una convención equivalente:
+\[
+  \dd E=T\dd S-P\dd V.
+\]
+El apunte usa una notación general $\vb J\cdot\dd\vb x$ para cubrir otros casos.
+
+\subsection{Segunda ley}
+El equilibrio corresponde al máximo número de microestados accesibles. Si inicialmente los dos sistemas no están en equilibrio,
+\[
+  \Om_1(E_1^*)\Om_2(E_2^*)\geq \Om_1(E_1)\Om_2(E_2).
+\]
+Por lo tanto,
+\[
+  \Delta S=S_1(E_1^*)+S_2(E_2^*)-S_1(E_1)-S_2(E_2)\geq0.
+\]
+
+Para un intercambio pequeño $\delta E_1$,
+\[
+  \delta S=\left[\left(\pdv{S_1}{E_1}\right)_{\vb x_1}
+  -\left(\pdv{S_2}{E_2}\right)_{\vb x_2}\right]\delta E_1.
+\]
+Usando $\partial S/\partial E=1/T$,
+\[
+  \delta S=\left(\frac{1}{T_1}-\frac{1}{T_2}\right)\delta E_1\geq0.
+\]
+
+\begin{comentario}
+Esto reproduce el enunciado de Clausius: el calor fluye espontáneamente desde el cuerpo más caliente hacia el más frío.
+\end{comentario}
+
+\section{Sistema de dos niveles}
+
+\subsection{Definición del modelo}
+Consideremos $N$ partículas, cada una con dos estados posibles de energía:
+\[
+  0,\qquad \eps.
+\]
+Sea
+\[
+  n_i=\begin{cases}
+  0,&\text{si la partícula }i\text{ está en el estado fundamental},\\
+  1,&\text{si la partícula }i\text{ está excitada}.
+  \end{cases}
+\]
+El Hamiltoniano es
+\[
+  \Ham(\{n_i\})=\eps\sum_{i=1}^N n_i=\eps N_1,
+\]
+donde $N_1$ es el número de partículas excitadas. La energía total es
+\[
+  E=\eps N_1.
+\]
+
+\subsection{Número de microestados}
+El número de maneras de elegir $N_1$ partículas excitadas entre $N$ es
+\begin{resultado}
+\[
+  \Om(E,N)=\frac{N!}{N_1!(N-N_1)!},
+  \qquad
+  N_1=\frac{E}{\eps}.
+\]
+\end{resultado}
+
+La entropía microcanónica es
+\[
+  S(E,N)=\kB\ln\left[\frac{N!}{N_1!(N-N_1)!}\right].
+\]
+Usando Stirling,
+\[
+  \ln N!\simeq N\ln N-N,
+\]
+se obtiene
+\[
+  S(E,N)\simeq-N\kB\left[\frac{N_1}{N}\ln\frac{N_1}{N}
+  +\left(1-\frac{N_1}{N}\right)\ln\left(1-\frac{N_1}{N}\right)\right].
+\]
+Como $N_1=E/\eps$,
+\begin{resultado}
+\[
+  S(E,N)\simeq-N\kB\left[\frac{E}{N\eps}\ln\frac{E}{N\eps}
+  +\left(1-\frac{E}{N\eps}\right)
+  \ln\left(1-\frac{E}{N\eps}\right)\right].
+\]
+\end{resultado}
+
+\subsection{Temperatura}
+La temperatura se obtiene de
+\[
+  \left(\pdv{S}{E}\right)_N=\frac{1}{T}.
+\]
+Derivando la expresión anterior,
+\[
+  \frac{1}{T}=\frac{\kB}{\eps}\ln\left(\frac{N\eps-E}{E}\right).
+\]
+Por lo tanto,
+\begin{resultado}
+\[
+  \beta=\frac{1}{\kB T}=\frac{1}{\eps}\ln\left(\frac{N\eps-E}{E}\right).
+\]
+\end{resultado}
+
+Despejando $E$ en función de $T$:
+\begin{resultado}
+\[
+  E(T)=\frac{N\eps}{e^{\beta\eps}+1}.
+\]
+\end{resultado}
+
+\subsection{Temperaturas negativas}
+La energía máxima del sistema es $N\eps$. La entropía crece hasta $E=N\eps/2$ y luego decrece. Por eso:
+\begin{itemize}
+  \item Si $0<E<N\eps/2$, entonces $T>0$.
+  \item Si $E=N\eps/2$, entonces $T=\infty$.
+  \item Si $N\eps/2<E<N\eps$, entonces $T<0$.
+\end{itemize}
+
+\begin{comentario}
+Las temperaturas negativas solo aparecen en sistemas con energía acotada superiormente. No significan ``más frío que cero'', sino estados más energéticos que cualquier estado con temperatura positiva. Un sistema con $T<0$ cede energía a uno con $T>0$.
+\end{comentario}
+
+\subsection{Capacidad calorífica}
+La capacidad calorífica es
+\[
+  C=\dv{E}{T}.
+\]
+Desde
+\[
+  E(T)=\frac{N\eps}{e^{\eps/\kB T}+1},
+\]
+se obtiene
+\begin{resultado}
+\[
+  C=N\kB\left(\frac{\eps}{\kB T}\right)^2
+  \frac{e^{\eps/\kB T}}{\left(e^{\eps/\kB T}+1\right)^2}.
+\]
+\end{resultado}
+
+\begin{comentario}
+La capacidad calorífica se anula a bajas temperaturas porque casi todas las partículas están en el estado fundamental. También se anula a altas temperaturas porque los dos niveles se pueblan casi por igual y el sistema se satura. Tiene un máximo alrededor de $T\sim\eps/\kB$.
+\end{comentario}
+
+\section{Gas ideal clásico en el ensemble microcanónico}
+
+\subsection{Hamiltoniano}
+Para un gas ideal clásico de $N$ partículas,
+\[
+  \Ham=\sum_{i=1}^N\frac{p_i^2}{2m}.
+\]
+El macroestado se especifica por
+\[
+  M=(E,V,N).
+\]
+Los microestados accesibles satisfacen
+\[
+  \sum_{i=1}^N\frac{p_i^2}{2m}=E.
+\]
+
+\subsection{Volumen accesible en espacio de fase}
+Las coordenadas aportan un factor $V^N$. Los momentos están sobre una esfera de dimensión $3N$ con radio
+\[
+  R=\sqrt{2mE}.
+\]
+Si se permite una capa energética $E\pm\Delta E$, el espesor radial es
+\[
+  \Delta R=\sqrt{\frac{m}{2E}}\,\Delta E.
+\]
+
+El área de una esfera $d$-dimensional de radio $R$ es
+\[
+  A_d=S_dR^{d-1},
+\]
+donde
+\[
+  S_d=\frac{2\pi^{d/2}}{\Gamma(d/2)}.
+\]
+Para $d=3N$, el número de microestados accesibles queda proporcional a
+\begin{resultado}
+\[
+  \Om(E,V,N)=V^N\frac{2\pi^{3N/2}}{\Gamma(3N/2)}(2mE)^{(3N-1)/2}\Delta R.
+\]
+\end{resultado}
+
+Usando $\Gamma(3N/2)=(3N/2-1)!$ cuando corresponde, se escribe de forma equivalente
+\[
+  \Om(E,V,N)=V^N\frac{2\pi^{3N/2}}{(3N/2-1)!}(2mE)^{(3N-1)/2}\Delta R.
+\]
+
+\subsection{Entropía del gas ideal}
+La entropía es
+\[
+  S(E,V,N)=\kB\ln\Om(E,V,N).
+\]
+Usando Stirling y despreciando términos subdominantes en $N$:
+\begin{resultado}
+\[
+  S(E,V,N)=N\kB\ln\left[V\left(\frac{4\pi mE}{3N}\right)^{3/2}\right]+\text{cte.}
+\]
+\end{resultado}
+
+La constante y los factores dimensionales se corrigen más tarde dividiendo por $N!$ y por una celda elemental de espacio fase, usualmente $h^{3N}$.
+
+\subsection{Energía interna y capacidad calorífica}
+Desde
+\[
+  \frac{1}{T}=\left(\pdv{S}{E}\right)_{N,V},
+\]
+se obtiene
+\[
+  \frac{1}{T}=\frac{3N\kB}{2E}.
+\]
+Por lo tanto,
+\begin{resultado}
+\[
+  E=\frac{3}{2}N\kB T.
+\]
+\end{resultado}
+
+La capacidad calorífica a volumen constante es
+\begin{resultado}
+\[
+  C_V=\left(\pdv{E}{T}\right)_{V,N}=\frac{3}{2}N\kB.
+\]
+\end{resultado}
+
+\subsection{Ecuación de estado}
+Desde la relación termodinámica
+\[
+  \frac{P}{T}=\left(\pdv{S}{V}\right)_{N,E},
+\]
+y usando la entropía anterior,
+\[
+  \frac{P}{T}=\frac{N\kB}{V}.
+\]
+Luego,
+\begin{resultado}
+\[
+  PV=N\kB T.
+\]
+\end{resultado}
+
+\section{Entropía de mezcla y paradoja de Gibbs}
+
+\subsection{Problema de extensividad}
+La expresión microcanónica inicial para la entropía contiene un factor $V^N$. Si escalamos
+\[
+  (E,V,N)\to(\lambda E,\lambda V,\lambda N),
+\]
+la entropía no escala simplemente como $\lambda S$. Aparece un término extra proporcional a
+\[
+  \lambda N\kB\ln\lambda.
+\]
+Esto indica que se ha contado en exceso el número de microestados.
+
+\subsection{Entropía de mezcla de gases distintos}
+Consideremos dos gases distintos, inicialmente separados, con volúmenes $V_1,V_2$ y números de partículas $N_1,N_2$, a la misma temperatura. Al remover la pared, ambos ocupan el volumen
+\[
+  V=V_1+V_2.
+\]
+El proceso es irreversible y aumenta la entropía.
+
+La entropía de mezcla para gases distintos es
+\begin{resultado}
+\[
+  \Delta S_{\mathrm{mix}}=N_1\kB\ln\frac{V}{V_1}+N_2\kB\ln\frac{V}{V_2}.
+\]
+\end{resultado}
+
+Equivalente:
+\[
+  \Delta S_{\mathrm{mix}}
+  =-N\kB\left[\frac{N_1}{N}\ln\frac{V_1}{V}
+  +\frac{N_2}{N}\ln\frac{V_2}{V}\right].
+\]
+
+\subsection{La paradoja de Gibbs}
+Si los gases son idénticos y tienen igual densidad,
+\[
+  \frac{N_1}{V_1}=\frac{N_2}{V_2},
+\]
+remover la pared no cambia el macroestado físico. Por lo tanto, debería cumplirse
+\[
+  \Delta S_{\mathrm{mix}}=0.
+\]
+Pero la fórmula de mezcla para gases distintos predice un aumento de entropía. Esa contradicción es la \textbf{paradoja de Gibbs}.
+
+La causa es el conteo incorrecto de microestados: intercambiar dos partículas idénticas no produce un microestado físicamente nuevo.
+
+\subsection{Corrección por indistinguibilidad}
+Para corregir el conteo, se divide el volumen de espacio fase por $N!$:
+\begin{resultado}
+\[
+  \Om_{\mathrm{corr}}(E,V,N)=\frac{1}{N!}\Om(E,V,N).
+\]
+\end{resultado}
+
+En el caso del gas ideal,
+\[
+  \Om_{\mathrm{corr}}(E,V,N)=\frac{V^N}{N!}\frac{2\pi^{3N/2}}{(3N/2-1)!}(2mE)^{(3N-1)/2}\Delta R.
+\]
+
+La entropía corregida es
+\[
+  S=\kB\ln\Om_{\mathrm{corr}}.
+\]
+Usando Stirling,
+\begin{resultado}
+\[
+  S=N\kB\left[\ln\left(\frac{eV}{N}\right)+\sigma\right],
+\]
+donde
+\[
+  \sigma=\frac{3}{2}\ln\left(\frac{4\pi mE}{3N}\right)+\text{cte.}
+\]
+\end{resultado}
+Ahora el volumen aparece mediante $V/N$, por lo que la entropía sí es extensiva.
+
+\subsection{Mezcla con corrección de Gibbs}
+Para dos gases distintos, la fórmula de mezcla corregida conserva el resultado físico:
+\[
+  \Delta S_{\mathrm{mix}}=N_1\kB\ln\left(\frac{VN_1}{N V_1}\right)
+  +N_2\kB\ln\left(\frac{VN_2}{N V_2}\right).
+\]
+Equivalente:
+\[
+  \Delta S_{\mathrm{mix}}
+  =-N\kB\left[\frac{N_1}{N}\ln\frac{N_1V}{NV_1}
+  +\frac{N_2}{N}\ln\frac{N_2V}{NV_2}\right].
+\]
+
+Para gases idénticos con igual densidad,
+\[
+  \frac{N_1}{V_1}=\frac{N_2}{V_2}=\frac{N_1+N_2}{V_1+V_2},
+\]
+se obtiene
+\begin{resultado}
+\[
+  \Delta S_{\mathrm{mix}}=0.
+\]
+\end{resultado}
+
+\section{Comentarios finales}
+
+\subsection{Qué hay que entender para la prueba}
+Los puntos centrales son:
+\begin{itemize}
+  \item La mecánica estadística conecta equilibrio macroscópico con conteo de microestados.
+  \item En el microcanónico, todos los microestados accesibles tienen igual probabilidad.
+  \item La entropía es $S=\kB\ln\Om$.
+  \item La temperatura se define por $1/T=(\partial S/\partial E)$.
+  \item Las leyes de la termodinámica emergen de maximizar el número de microestados.
+  \item El sistema de dos niveles muestra temperaturas negativas y saturación de energía.
+  \item El gas ideal clásico reproduce $E=3N\kB T/2$, $C_V=3N\kB/2$ y $PV=N\kB T$.
+  \item La paradoja de Gibbs se resuelve reconociendo la indistinguibilidad de partículas idénticas y dividiendo por $N!$.
+\end{itemize}
+
+\newpage
+\section{Formulario}
+
+\begin{multicols}{2}
+
+\subsection*{Microcanónico}
+\[
+  M=(E,\vb x)
+\]
+\[
+  \Ham(\mu)=E
+\]
+\[
+  p_{(E,\vb x)}(\mu)=\frac{1}{\Om(E,\vb x)}
+  \begin{cases}
+  1,&\Ham(\mu)=E,\\
+  0,&\text{otro caso}
+  \end{cases}
+\]
+\[
+  S(E,\vb x)=\kB\ln\Om(E,\vb x)
+\]
+
+\subsection*{Temperatura y leyes}
+\[
+  \frac{1}{T}=\left(\pdv{S}{E}\right)_{\vb x}
+\]
+\[
+  \left(\pdv{S_1}{E_1}\right)_{\vb x_1}
+  =\left(\pdv{S_2}{E_2}\right)_{\vb x_2}
+\]
+\[
+  \dd E=T\dd S+\vb J\cdot\dd\vb x
+\]
+\[
+  \dd E=T\dd S-P\dd V
+\]
+\[
+  \Delta S\geq0
+\]
+\[
+  \delta S=\left(\frac{1}{T_1}-\frac{1}{T_2}\right)\delta E_1
+\]
+
+\subsection*{Dos niveles}
+\[
+  E=\eps N_1
+\]
+\[
+  \Om(E,N)=\frac{N!}{N_1!(N-N_1)!}
+\]
+\[
+  S=\kB\ln\Om
+\]
+\[
+  S\simeq-N\kB\left[x\ln x+(1-x)\ln(1-x)\right]
+\]
+\[
+  x=\frac{N_1}{N}=\frac{E}{N\eps}
+\]
+\[
+  \frac{1}{T}=\frac{\kB}{\eps}\ln\left(\frac{N\eps-E}{E}\right)
+\]
+\[
+  \beta=\frac{1}{\eps}\ln\left(\frac{N\eps-E}{E}\right)
+\]
+\[
+  E(T)=\frac{N\eps}{e^{\beta\eps}+1}
+\]
+\[
+  C=N\kB\left(\frac{\eps}{\kB T}\right)^2
+  \frac{e^{\eps/\kB T}}{(e^{\eps/\kB T}+1)^2}
+\]
+
+\subsection*{Gas ideal clásico}
+\[
+  \Ham=\sum_{i=1}^N\frac{p_i^2}{2m}
+\]
+\[
+  \sum_{i=1}^N\frac{p_i^2}{2m}=E
+\]
+\[
+  R=\sqrt{2mE}
+\]
+\[
+  S_d=\frac{2\pi^{d/2}}{\Gamma(d/2)}
+\]
+\[
+  \Om(E,V,N)\propto V^N(2mE)^{(3N-1)/2}\Delta R
+\]
+\[
+  S=N\kB\ln\left[V\left(\frac{4\pi mE}{3N}\right)^{3/2}\right]+\text{cte.}
+\]
+\[
+  E=\frac{3}{2}N\kB T
+\]
+\[
+  C_V=\frac{3}{2}N\kB
+\]
+\[
+  PV=N\kB T
+\]
+
+\subsection*{Gibbs}
+\[
+  \Delta S_{\mathrm{mix}}=N_1\kB\ln\frac{V}{V_1}+N_2\kB\ln\frac{V}{V_2}
+\]
+\[
+  \Om_{\mathrm{corr}}=\frac{\Om}{N!}
+\]
+\[
+  S_{\mathrm{corr}}=\kB\ln\left(\frac{\Om}{N!}\right)
+\]
+\[
+  S=N\kB\left[\ln\left(\frac{eV}{N}\right)+\sigma\right]
+\]
+\[
+  \Delta S_{\mathrm{mix}}=0\quad\text{para gases idénticos con igual densidad.}
+\]
+
+\end{multicols}
+
+\end{document}

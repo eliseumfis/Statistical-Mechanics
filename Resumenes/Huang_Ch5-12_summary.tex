@@ -1,0 +1,914 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{physics}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{multicol}
+
+\geometry{margin=2.2cm}
+\hypersetup{colorlinks=true, linkcolor=blue!45!black, urlcolor=blue!45!black}
+\setlist[itemize]{leftmargin=*, itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{leftmargin=*, itemsep=2pt, topsep=3pt}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\newcommand{\kB}{k_{\mathrm B}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\QN}{Q_N}
+\newcommand{\ddGamma}{\mathrm d\Gamma}
+\newcommand{\thermal}{\lambda_T}
+\newcommand{\EF}{\varepsilon_F}
+\newcommand{\TF}{T_F}
+\newcommand{\TC}{T_c}
+\newcommand{\BE}{\mathrm{BE}}
+\newcommand{\FD}{\mathrm{FD}}
+\newcommand{\MB}{\mathrm{MB}}
+
+\title{\textbf{Resumen, síntesis y formulario de Mecánica Estadística}\\
+\large Capítulos 5, 6, 8, 9, 10, 11 y 12 de Kerson Huang\\
+\large Alineado con los contenidos de Prueba 3}
+\author{Mecánica Estadística}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section*{Alcance y guía de uso}
+\addcontentsline{toc}{section}{Alcance y guía de uso}
+Este documento resume y conecta los temas centrales de los capítulos 5, 6, 8, 9, 10, 11 y 12 de \emph{Introduction to Statistical Physics} de Kerson Huang. Está organizado para estudiar la tercera prueba del curso: mecánica estadística clásica, ensembles, gases ideales, estadística cuántica, gases de Bose/Fermi, fotones, fonones y condensación de Bose--Einstein.
+
+La estructura es:
+\begin{itemize}
+  \item \textbf{Parte I}: explicación conceptual y fórmulas por capítulo.
+  \item \textbf{Parte II}: síntesis integradora entre ensembles clásicos y estadística cuántica.
+  \item \textbf{Parte III}: formulario condensado con resultados esenciales.
+\end{itemize}
+
+\newpage
+
+\section{Capítulo 5: El enfoque estadístico}
+
+\subsection{Idea central}
+El objetivo de la mecánica estadística es derivar propiedades termodinámicas macroscópicas desde una descripción microscópica. Para un sistema de $N$ partículas clásicas, un microestado queda determinado por todas las posiciones y momentos:
+\[
+  (\vb r_1,\dots,\vb r_N;\vb p_1,\dots,\vb p_N).
+\]
+Este punto vive en el espacio fase de dimensión $6N$, llamado usualmente espacio $\Gamma$.
+
+La termodinámica no sigue la trayectoria exacta del sistema; usa promedios. El paso conceptual clave es reemplazar promedios temporales por promedios sobre un \textbf{ensemble estadístico}: una colección ideal de copias del sistema preparadas bajo las mismas condiciones macroscópicas.
+
+\subsection{Espacio fase y Hamiltoniano}
+Para un gas clásico con interacción $U$, el Hamiltoniano típico es
+\[
+  H(\vb p,\vb r)=\sum_{i=1}^N \frac{p_i^2}{2m}+U(\vb r_1,\dots,\vb r_N).
+\]
+Si no hay fuerzas externas dependientes del tiempo, $H$ se conserva. Por lo tanto, la trayectoria microscópica queda confinada a la hipersuperficie
+\[
+  H(\vb p,\vb r)=E.
+\]
+
+\subsection{Hipótesis ergódica}
+La hipótesis ergódica afirma, en forma física, que un sistema aislado visita de manera representativa los estados accesibles de energía fija. Esto justifica asignar igual peso a los microestados compatibles con las restricciones macroscópicas.
+
+No se usa porque podamos resolver exactamente la dinámica, sino porque permite reemplazar dinámica microscópica complicada por conteo de estados.
+
+\subsection{Ensemble microcanónico}
+Para un sistema aislado con energía entre $E$ y $E+\Delta$, el ensemble microcanónico se define por
+\[
+  \rho(H)=
+  \begin{cases}
+  1, & E < H < E+\Delta,\\
+  0, & \text{en otro caso}.
+  \end{cases}
+\]
+El volumen accesible en espacio fase es
+\[
+  \Gamma(E,V)=\int_{E<H<E+\Delta}\dd^{3N}p\,\dd^{3N}q.
+\]
+La entropía se define como
+\[
+  S(E,V)=\kB\ln \Gamma(E,V).
+\]
+El logaritmo aparece porque para sistemas independientes los volúmenes de espacio fase se multiplican, mientras que las entropías deben sumarse.
+
+\subsection{Distribución más probable}
+Se divide el espacio $\mu$ de una partícula en celdas. Si $n_i$ es el número de partículas en la celda $i$, se imponen
+\[
+  \sum_i n_i=N,\qquad \sum_i n_i\e_i=E.
+\]
+El número de formas clásicas de realizar una distribución $\{n_i\}$ es aproximadamente
+\[
+  \Omega\{n_i\}=\frac{N!}{\prod_i n_i!}\prod_i g_i^{n_i},
+\]
+donde $g_i$ es la degeneración o peso de la celda. Maximizando $\ln\Omega$ con multiplicadores de Lagrange se obtiene
+\[
+  n_i=g_i C e^{-\beta \e_i}.
+\]
+Para un gas libre uniforme,
+\[
+  f(\vb p)=C e^{-\beta p^2/2m}.
+\]
+Esta es la forma de Maxwell--Boltzmann. El capítulo 6 identifica $\beta=1/\kB T$.
+
+\section{Capítulo 6: Distribución de Maxwell--Boltzmann}
+
+\subsection{Distribución y normalización}
+Para un gas ideal clásico no relativista,
+\[
+  f(\vb p)=C\exp\left(-\beta\frac{p^2}{2m}\right).
+\]
+La normalización a densidad $n=N/V$ exige
+\[
+  \int \dd^3p\, f(\vb p)=n.
+\]
+Usando
+\[
+  \int_{-\infty}^{\infty}e^{-\alpha x^2}\dd x=\sqrt{\frac{\pi}{\alpha}},
+\]
+se obtiene
+\[
+  C=n\left(\frac{\beta}{2\pi m}\right)^{3/2}.
+\]
+Luego,
+\[
+  f(\vb p)=n\left(\frac{1}{2\pi m\kB T}\right)^{3/2}
+  \exp\left(-\frac{p^2}{2m\kB T}\right).
+\]
+
+\subsection{Energía media y temperatura}
+La energía media por partícula es
+\[
+  \frac{E}{N}=\frac{1}{n}\int \dd^3p\,\frac{p^2}{2m}f(\vb p)=\frac{3}{2\beta}.
+\]
+La presión del gas ideal se puede calcular como transferencia de momento a las paredes:
+\[
+  P=\frac{2E}{3V}.
+\]
+Comparando con la ecuación de estado experimental $PV=N\kB T$, se concluye
+\[
+  \beta=\frac{1}{\kB T}.
+\]
+
+\subsection{Equipartición}
+Cada término cuadrático independiente en la energía contribuye
+\[
+  \frac{1}{2}\kB T
+\]
+a la energía media. Para un gas monoatómico traslacional:
+\[
+  U=\frac{3}{2}N\kB T,
+  \qquad
+  C_V=\left(\pdv{U}{T}\right)_V=\frac{3}{2}N\kB.
+\]
+Para moléculas con rotaciones y vibraciones, los grados de libertad solo contribuyen si están térmicamente excitados. Esto explica por qué la mecánica cuántica afecta calores específicos incluso a temperaturas aparentemente altas.
+
+\subsection{Velocidades características}
+La distribución de velocidades es
+\[
+  f(\vb v)=n\left(\frac{m}{2\pi\kB T}\right)^{3/2}
+  \exp\left(-\frac{mv^2}{2\kB T}\right).
+\]
+Resultados importantes:
+\[
+  v_{\mathrm{mp}}=\sqrt{\frac{2\kB T}{m}},\qquad
+  \langle v^2\rangle=\frac{3\kB T}{m},\qquad
+  v_{\mathrm{rms}}=\sqrt{\frac{3\kB T}{m}}.
+\]
+
+\subsection{Entropía y flecha del tiempo}
+En el límite termodinámico la distribución más probable domina abrumadoramente: las fluctuaciones relativas escalan como $N^{-1/2}$. La segunda ley no contradice la reversibilidad microscópica; la irreversibilidad aparece porque los macroestados de mayor entropía ocupan un volumen de espacio fase enormemente mayor.
+
+\section{Capítulo 8: Estadística cuántica}
+
+\subsection{Longitud de onda térmica}
+Los átomos son paquetes de onda. La escala espacial cuántica relevante es la longitud de onda térmica
+\[
+  \thermal=\frac{h}{\sqrt{2\pi m\kB T}}.
+\]
+El gas es clásico si la separación media $n^{-1/3}$ es mucho mayor que $\thermal$:
+\[
+  n\thermal^3\ll 1.
+\]
+Cuando
+\[
+  n\thermal^3\sim 1,
+\]
+las funciones de onda se superponen y la indistinguibilidad cuántica se vuelve esencial.
+
+\subsection{Partículas idénticas}
+Si se intercambian dos partículas idénticas, el Hamiltoniano no cambia. La función de onda debe ser simétrica o antisimétrica:
+\[
+  \psi(\vb r_1,\vb r_2)=+\psi(\vb r_2,\vb r_1)\quad\text{bosones},
+\]
+\[
+  \psi(\vb r_1,\vb r_2)=-\psi(\vb r_2,\vb r_1)\quad\text{fermiones}.
+\]
+Para fermiones, la antisimetría implica el principio de exclusión de Pauli: dos fermiones idénticos no pueden ocupar el mismo estado de una partícula.
+
+\subsection{Números de ocupación}
+Un estado de muchas partículas se describe por ocupaciones $n_\alpha$ de estados de una partícula $\alpha$:
+\[
+  \sum_\alpha n_\alpha=N,
+  \qquad
+  \sum_\alpha n_\alpha\e_\alpha=E.
+\]
+Para bosones:
+\[
+  n_\alpha=0,1,2,\dots
+\]
+Para fermiones:
+\[
+  n_\alpha=0,1.
+\]
+
+\subsection{Distribuciones de Fermi--Dirac y Bose--Einstein}
+Al maximizar el número de estados con restricciones de $N$ y $E$, se obtiene
+\[
+  \bar n_i=\frac{g_i}{e^{\alpha+\beta\e_i}\pm 1},
+\]
+donde el signo $+$ corresponde a fermiones y el signo $-$ a bosones. Definiendo fugacidad
+\[
+  z=e^{\beta\mu}=e^{-\alpha},
+\]
+se escribe
+\[
+  \bar n_i=\frac{g_i}{z^{-1}e^{\beta\e_i}\pm1}.
+\]
+Para estados individuales:
+\[
+  n_{\vb k}=\frac{1}{z^{-1}e^{\beta\e_{\vb k}}\pm1}.
+\]
+
+\subsection{Densidad de estados y límite termodinámico}
+Para partículas libres en tres dimensiones,
+\[
+  \sum_{\vb k}\to \frac{V}{(2\pi)^3}\int \dd^3k
+  =\frac{V}{h^3}\int \dd^3p.
+\]
+Si hay espín $S$, aparece una degeneración $2S+1$.
+
+\subsection{Funciones de Bose y Fermi}
+Se definen
+\[
+  g_s(z)=\sum_{\ell=1}^{\infty}\frac{z^\ell}{\ell^s},
+  \qquad
+  f_s(z)=\sum_{\ell=1}^{\infty}(-1)^{\ell+1}\frac{z^\ell}{\ell^s}.
+\]
+Para gases ideales cuánticos no relativistas:
+\[
+  n\thermal^3=\begin{cases}
+  f_{3/2}(z),&\text{fermiones},\\
+  g_{3/2}(z),&\text{bosones},
+  \end{cases}
+\]
+\[
+  \frac{P\thermal^3}{\kB T}=\begin{cases}
+  f_{5/2}(z),&\text{fermiones},\\
+  g_{5/2}(z),&\text{bosones}.
+  \end{cases}
+\]
+Además,
+\[
+  PV=\frac{2}{3}U
+\]
+para partículas no relativistas libres en tres dimensiones.
+
+\subsection{Límite clásico}
+Si $z\ll1$, entonces
+\[
+  \frac{1}{z^{-1}e^{\beta\e}\pm1}\simeq z e^{-\beta\e},
+\]
+y ambas estadísticas recuperan Maxwell--Boltzmann.
+
+La corrección virial cuántica es
+\[
+  \frac{P}{n\kB T}=1\pm\frac{n\thermal^3}{2^{5/2}}+\cdots,
+\]
+donde el signo $+$ corresponde a fermiones y el signo $-$ a bosones. Esto se interpreta como una repulsión estadística efectiva para fermiones y una atracción estadística efectiva para bosones.
+
+\section{Capítulo 9: Gas de Fermi}
+
+\subsection{Límite de temperatura cero}
+La distribución de Fermi--Dirac es
+\[
+  n(\e)=\frac{1}{e^{\beta(\e-\mu)}+1}.
+\]
+Cuando $T\to0$,
+\[
+  n(\e)=
+  \begin{cases}
+  1,&\e<\EF,\\
+  0,&\e>\EF,
+  \end{cases}
+\]
+donde
+\[
+  \EF=\mu(T=0).
+\]
+Todos los estados dentro de la esfera de Fermi están ocupados.
+
+\subsection{Momento y energía de Fermi}
+Para espín $S$,
+\[
+  n=\frac{2S+1}{6\pi^2}k_F^3.
+\]
+Por lo tanto,
+\[
+  k_F=\left(\frac{6\pi^2 n}{2S+1}\right)^{1/3},
+  \qquad
+  p_F=\hbar k_F,
+\]
+\[
+  \EF=\frac{p_F^2}{2m}=\frac{\hbar^2}{2m}\left(\frac{6\pi^2 n}{2S+1}\right)^{2/3}.
+\]
+
+\subsection{Energía y presión a $T=0$}
+La energía total del gas degenerado es
+\[
+  U_0=\frac{3}{5}N\EF.
+\]
+Como $PV=2U/3$,
+\[
+  P_0=\frac{2}{5}n\EF.
+\]
+Esta presión existe incluso a $T=0$ y se llama presión de degeneración o presión de punto cero. Es consecuencia directa del principio de Pauli.
+
+\subsection{Temperatura de Fermi y excitaciones}
+Se define
+\[
+  \kB\TF=\EF.
+\]
+Para $T\ll\TF$, solo se excitan partículas en una capa de grosor $\sim \kB T$ alrededor de la superficie de Fermi. Por eso la fracción activa es del orden
+\[
+  \frac{T}{\TF}.
+\]
+El calor específico es lineal en $T$:
+\[
+  C_V=\frac{\pi^2}{2}N\kB\frac{T}{\TF}.
+\]
+
+\subsection{Potencial químico a baja temperatura}
+Para $T\ll \TF$,
+\[
+  \mu(T)\simeq \EF\left[1-\frac{\pi^2}{12}\left(\frac{T}{\TF}\right)^2\right].
+\]
+La energía interna se expande como
+\[
+  U\simeq \frac{3}{5}N\EF\left[1+\frac{5\pi^2}{12}\left(\frac{T}{\TF}\right)^2\right].
+\]
+
+\subsection{Partículas y huecos}
+Una ausencia bajo la superficie de Fermi se comporta como un hueco. Si falta un fermión de energía $\e$, momento $\vb p$ y carga $q$, el hueco tiene
+\[
+  E_h=-\e,
+  \qquad
+  \vb p_h=-\vb p,
+  \qquad
+  q_h=-q.
+\]
+Esta idea es fundamental para entender excitaciones en metales y semiconductores.
+
+\subsection{Electrones en sólidos y semiconductores}
+En una red cristalina, los electrones experimentan un potencial periódico. Aparecen bandas de energía separadas por gaps. Si la banda de valencia está llena y la de conducción vacía, el sistema puede ser semiconductor.
+
+Para un semiconductor intrínseco con gap $\Delta$, el número de portadores térmicos se comporta aproximadamente como
+\[
+  n_{\mathrm{port}}\propto T^{3/2}e^{-\Delta/(2\kB T)}.
+\]
+En semiconductores dopados tipo $n$, niveles donores aportan electrones a la banda de conducción; en tipo $p$, niveles aceptores producen huecos.
+
+\section{Capítulo 10: Gas de Bose, fotones y fonones}
+
+\subsection{Fotones como gas de Bose sin conservación de número}
+Los fotones son bosones con relación de dispersión
+\[
+  \e=pc=\hbar\omega.
+\]
+Su número no se conserva, por lo que
+\[
+  \mu=0,
+  \qquad
+  z=e^{\beta\mu}=1.
+\]
+La ocupación media es
+\[
+  n_{\vb p}=\frac{1}{e^{\beta pc}-1}.
+\]
+
+\subsection{Distribución de Planck}
+La densidad de energía por intervalo de frecuencia angular es
+\[
+  u(\omega,T)=\frac{\hbar}{\pi^2c^3}\frac{\omega^3}{e^{\hbar\omega/\kB T}-1}.
+\]
+La energía total por volumen es
+\[
+  \frac{U}{V}=aT^4,
+\]
+donde
+\[
+  a=\frac{\pi^2\kB^4}{15\hbar^3c^3}.
+\]
+La presión de radiación es
+\[
+  P=\frac{1}{3}\frac{U}{V}.
+\]
+El calor específico por volumen es
+\[
+  c_V=\pdv{}{T}\left(\frac{U}{V}\right)=4aT^3.
+\]
+
+\subsection{Densidad de fotones y entropía}
+La densidad de fotones es
+\[
+  n_\gamma=\frac{2\zeta(3)}{\pi^2}\left(\frac{\kB T}{\hbar c}\right)^3.
+\]
+La entropía de radiación satisface
+\[
+  S=\frac{4U}{3T},
+  \qquad
+  s=\frac{S}{V}=\frac{4}{3}aT^3.
+\]
+
+\subsection{Bose enhancement}
+La presencia de bosones en un estado aumenta la probabilidad de emisión hacia ese mismo estado. Para fotones, esto explica la emisión estimulada y permite derivar la distribución de Planck desde los coeficientes de Einstein $A$ y $B$.
+
+\subsection{Fonones}
+Los fonones son cuantos de vibración de la red cristalina. Para bajas frecuencias se modelan con dispersión lineal
+\[
+  \e=\hbar\omega=\hbar ck.
+\]
+Como son excitaciones colectivas, su número no se conserva y $\mu=0$.
+
+\subsection{Modelo de Debye}
+El modelo de Debye aproxima los modos normales por ondas acústicas con una frecuencia máxima $\omega_D$. El número total de modos debe ser $3N$:
+\[
+  \int_0^{\omega_D}g(\omega)\dd\omega=3N.
+\]
+Con tres polarizaciones y velocidad común $c$,
+\[
+  g(\omega)=\frac{3V\omega^2}{2\pi^2c^3}.
+\]
+De aquí,
+\[
+  \omega_D=c(6\pi^2n)^{1/3},
+  \qquad
+  \kB T_D=\hbar\omega_D.
+\]
+La energía interna se escribe
+\[
+  U=\int_0^{\omega_D}\dd\omega\,g(\omega)\frac{\hbar\omega}{e^{\beta\hbar\omega}-1}.
+\]
+Los límites importantes del calor específico son
+\[
+  C_V\simeq \frac{12\pi^4}{5}N\kB\left(\frac{T}{T_D}\right)^3,
+  \qquad T\ll T_D,
+\]
+\[
+  C_V\to 3N\kB,
+  \qquad T\gg T_D.
+\]
+El primer resultado es la ley $T^3$ de Debye; el segundo es la ley de Dulong--Petit.
+
+\section{Capítulo 11: Condensación de Bose--Einstein}
+
+\subsection{Condición de condensación}
+Para un gas ideal de bosones masivos con número conservado,
+\[
+  n\thermal^3=g_{3/2}(z).
+\]
+La función $g_{3/2}(z)$ está acotada cuando $z\to1$:
+\[
+  g_{3/2}(1)=\zeta(3/2)\simeq 2.612.
+\]
+Por lo tanto, los estados excitados solo pueden alojar una densidad máxima
+\[
+  n_{\mathrm{exc}}^{\max}=\frac{\zeta(3/2)}{\thermal^3}.
+\]
+Si $n>n_{\mathrm{exc}}^{\max}$, las partículas sobrantes ocupan macroscópicamente el estado de momento cero. Esto es la condensación de Bose--Einstein.
+
+\subsection{Temperatura crítica}
+La condición crítica es
+\[
+  n\lambda_{T,c}^3=\zeta(3/2).
+\]
+Como
+\[
+  \lambda_{T,c}=\frac{h}{\sqrt{2\pi m\kB\TC}},
+\]
+se obtiene
+\[
+  \TC=\frac{2\pi\hbar^2}{m\kB}\left(\frac{n}{\zeta(3/2)}\right)^{2/3}.
+\]
+
+\subsection{Fracción condensada}
+Para $T<\TC$, la fugacidad queda fijada en
+\[
+  z=1,
+  \qquad
+  \mu=0.
+\]
+La cantidad de partículas en estados excitados es
+\[
+  N_{\mathrm{exc}}=N\left(\frac{T}{\TC}\right)^{3/2}.
+\]
+Entonces la fracción condensada es
+\[
+  \frac{N_0}{N}=1-\left(\frac{T}{\TC}\right)^{3/2}.
+\]
+
+\subsection{Presión y ecuación de estado}
+En la fase condensada,
+\[
+  P=\frac{\kB T}{\thermal^3}g_{5/2}(1)
+  =\frac{\kB T}{\thermal^3}\zeta(5/2).
+\]
+La presión no depende de la densidad total porque el condensado en $p=0$ no contribuye a la presión.
+
+\subsection{Calor específico}
+Como $PV=2U/3$,
+\[
+  U=\frac{3}{2}PV.
+\]
+Para $T<\TC$,
+\[
+  C_V\propto T^{3/2}.
+\]
+Más explícitamente,
+\[
+  \frac{C_V}{N\kB}=\frac{15}{4}\frac{\zeta(5/2)}{\zeta(3/2)}\left(\frac{T}{\TC}\right)^{3/2},
+  \qquad T<\TC.
+\]
+El calor específico es continuo en $T_c$, pero su pendiente presenta una discontinuidad en el gas ideal.
+
+\subsection{Helio líquido}
+El helio-4 es un sistema bosónico real con interacciones fuertes. Presenta una transición lambda cerca de $2.17\,\mathrm K$, asociada con superfluidez. Aunque no es un gas ideal, su comportamiento se interpreta como condensación de Bose--Einstein modificada por interacciones. A bajas temperaturas, las excitaciones relevantes son fonones y rotones, no partículas libres.
+
+\section{Capítulo 12: Ensemble canónico}
+
+\subsection{Motivación}
+El ensemble microcanónico es natural para sistemas aislados, pero a menudo es más útil estudiar un sistema en contacto térmico con un reservorio. El sistema puede intercambiar energía, pero conserva $N$ y $V$.
+
+\subsection{Distribución canónica clásica}
+Si el sistema de interés tiene Hamiltoniano $H$, la probabilidad de un microestado es proporcional a
+\[
+  e^{-\beta H}.
+\]
+La densidad normalizada es
+\[
+  \rho(\vb p,\vb q)=\frac{1}{\QN}e^{-\beta H(\vb p,\vb q)}.
+\]
+
+\subsection{Función de partición}
+Para partículas clásicas indistinguibles,
+\[
+  \QN(T,V)=\frac{1}{N!h^{3N}}\int \dd^{3N}p\,\dd^{3N}q\,e^{-\beta H(\vb p,\vb q)}.
+\]
+El factor $h^{3N}$ hace adimensional el volumen de espacio fase. El factor $N!$ corrige el conteo de Boltzmann y resuelve la paradoja de Gibbs.
+
+\subsection{Conexión con termodinámica}
+La energía libre de Helmholtz es
+\[
+  A(T,V,N)=-\kB T\ln \QN.
+\]
+Desde $A$ se derivan las variables termodinámicas:
+\[
+  S=-\left(\pdv{A}{T}\right)_{V,N},
+  \qquad
+  P=-\left(\pdv{A}{V}\right)_{T,N},
+\]
+\[
+  \mu=\left(\pdv{A}{N}\right)_{T,V}.
+\]
+La energía media es
+\[
+  U=\langle H\rangle=-\pdv{\ln \QN}{\beta}.
+\]
+
+\subsection{Fluctuaciones de energía}
+En el ensemble canónico,
+\[
+  \langle (\Delta E)^2\rangle=\langle E^2\rangle-\langle E\rangle^2=\kB T^2 C_V.
+\]
+Como $C_V\propto N$, las fluctuaciones relativas escalan como
+\[
+  \frac{\sqrt{\langle(\Delta E)^2\rangle}}{U}\sim \frac{1}{\sqrt N}.
+\]
+Por eso los ensembles canónico y microcanónico son equivalentes en el límite termodinámico.
+
+\subsection{Principio de mínima energía libre}
+La función de partición puede escribirse como suma o integral sobre energías:
+\[
+  \QN=\int \dd E\,\Omega(E)e^{-\beta E}
+  =\int \dd E\,\exp\left[-\beta(E-TS(E))\right].
+\]
+El exponente contiene
+\[
+  A(E)=E-TS(E).
+\]
+En equilibrio domina el valor de $E$ que minimiza $A$. Así se deriva estadísticamente el principio termodinámico de mínima energía libre a $T,V,N$ fijos.
+
+\subsection{Gas ideal clásico en el ensemble canónico}
+Para
+\[
+  H=\sum_{i=1}^N\frac{p_i^2}{2m},
+\]
+la función de partición es
+\[
+  \QN=\frac{1}{N!}\left(\frac{V}{\thermal^3}\right)^N.
+\]
+Entonces
+\[
+  A=N\kB T\left[\ln(n\thermal^3)-1\right].
+\]
+La entropía queda
+\[
+  \frac{S}{N\kB}=\ln\left(\frac{V}{N\thermal^3}\right)+\frac{5}{2}.
+\]
+Esta es la ecuación de Sackur--Tetrode para el gas ideal monoatómico clásico.
+
+\subsection{Ensemble canónico cuántico}
+En mecánica cuántica,
+\[
+  \QN=\Tr e^{-\beta \hat H}.
+\]
+La matriz densidad normalizada es
+\[
+  \hat\rho=\frac{e^{-\beta\hat H}}{\Tr e^{-\beta\hat H}}.
+\]
+El promedio térmico de un observable $\hat O$ es
+\[
+  \langle O\rangle=\Tr(\hat\rho\hat O).
+\]
+
+\newpage
+\section{Síntesis integradora para Prueba 3}
+
+\subsection{Mapa conceptual}
+Los capítulos estudiados construyen una progresión:
+\[
+  \text{microestados}\to \text{ensembles}\to \text{función de partición}\to \text{termodinámica}.
+\]
+En el caso clásico, la variable central es el volumen de espacio fase. En el caso cuántico, la variable central es el conteo de estados permitidos por simetría de intercambio.
+
+\subsection{De microcanónico a canónico}
+El microcanónico describe sistemas aislados:
+\[
+  E,V,N\quad\text{fijos}.
+\]
+El canónico describe sistemas en contacto térmico:
+\[
+  T,V,N\quad\text{fijos}.
+\]
+Ambos son equivalentes cuando $N\to\infty$, porque las fluctuaciones relativas desaparecen. Sin embargo, el canónico suele ser más práctico porque toda la termodinámica se obtiene desde $\QN$.
+
+\subsection{De Maxwell--Boltzmann a Fermi--Dirac y Bose--Einstein}
+La distribución MB aparece cuando las partículas son efectivamente distinguibles porque sus paquetes de onda no se superponen:
+\[
+  n\thermal^3\ll1.
+\]
+Cuando $n\thermal^3\gtrsim1$, la simetría de intercambio modifica el conteo:
+\[
+  \mathrm{fermiones}:\quad n_i=0,1,
+\]
+\[
+  \mathrm{bosones}:\quad n_i=0,1,2,\dots
+\]
+Esto produce dos fenómenos opuestos: presión de degeneración en fermiones y condensación en bosones.
+
+\subsection{Tres gases cuánticos importantes}
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{6.2cm}}
+\toprule
+Sistema & Distribución & Fenómeno clave \\
+\midrule
+Gas de Fermi & $1/(e^{\beta(\e-\mu)}+1)$ & Superficie de Fermi, presión de degeneración, $C_V\propto T$ \\
+Gas de Bose conservado & $1/(e^{\beta(\e-\mu)}-1)$ & Condensación de Bose--Einstein si $n\thermal^3>2.612$ \\
+Fotones/fonones & $1/(e^{\beta\e}-1)$ con $\mu=0$ & Leyes $T^4$ para radiación y $T^3$ para fonones a baja $T$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Relación con los contenidos del curso}
+Los puntos de Prueba 3 se ubican así:
+\begin{itemize}
+  \item \textbf{Mecánica estadística clásica}: capítulos 5, 6 y 12.
+  \item \textbf{Ensemble microcanónico}: capítulo 5 y comienzo del 12.
+  \item \textbf{Gas ideal, entropía, energía y ecuación de estado}: capítulos 6 y 12.
+  \item \textbf{Paradoja de Gibbs}: corrección $1/N!$ en $\QN$ y Sackur--Tetrode.
+  \item \textbf{Ensemble canónico}: capítulo 12.
+  \item \textbf{Bosones y fermiones}: capítulo 8.
+  \item \textbf{Gas de Fermi}: capítulo 9.
+  \item \textbf{Gas de Bose, fotones y fonones}: capítulos 10 y 11.
+\end{itemize}
+
+\newpage
+\section{Formulario completo}
+
+\begin{multicols}{2}
+
+\subsection*{Constantes y definiciones}
+\[
+  \beta=\frac{1}{\kB T},\qquad z=e^{\beta\mu}
+\]
+\[
+  \thermal=\frac{h}{\sqrt{2\pi m\kB T}}
+  =\sqrt{\frac{2\pi\hbar^2}{m\kB T}}
+\]
+\[
+  n=\frac{N}{V},\qquad \ddGamma=\dd^{3N}p\,\dd^{3N}q
+\]
+
+\subsection*{Microcanónico}
+\[
+  \Gamma(E,V)=\int_{E<H<E+\Delta}\ddGamma
+\]
+\[
+  S=\kB\ln\Gamma
+\]
+\[
+  \frac{1}{T}=\left(\pdv{S}{E}\right)_{V,N}
+\]
+
+\subsection*{Canónico}
+\[
+  \rho=\frac{e^{-\beta H}}{\QN}
+\]
+\[
+  \QN=\frac{1}{N!h^{3N}}\int\ddGamma\,e^{-\beta H}
+\]
+\[
+  A=-\kB T\ln\QN
+\]
+\[
+  U=-\pdv{\ln\QN}{\beta}
+\]
+\[
+  S=-\left(\pdv{A}{T}\right)_{V,N}
+\]
+\[
+  P=-\left(\pdv{A}{V}\right)_{T,N}
+\]
+\[
+  \mu=\left(\pdv{A}{N}\right)_{T,V}
+\]
+\[
+  \langle(\Delta E)^2\rangle=\kB T^2C_V
+\]
+
+\subsection*{Gas ideal clásico}
+\[
+  \QN=\frac{1}{N!}\left(\frac{V}{\thermal^3}\right)^N
+\]
+\[
+  PV=N\kB T
+\]
+\[
+  U=\frac{3}{2}N\kB T,\\ C_V=\frac{3}{2}N\kB
+\]
+\[
+  A=N\kB T[\ln(n\thermal^3)-1]
+\]
+\[
+  \mu=\kB T\ln(n\thermal^3)
+\]
+\[
+  \frac{S}{N\kB}=\ln\left(\frac{V}{N\thermal^3}\right)+\frac{5}{2}
+\]
+
+\subsection*{Maxwell--Boltzmann}
+\[
+  f(\vb p)=n\left(\frac{1}{2\pi m\kB T}\right)^{3/2}e^{-p^2/2m\kB T}
+\]
+\[
+  v_{\mathrm{mp}}=\sqrt{\frac{2\kB T}{m}}
+\]
+\[
+  v_{\mathrm{rms}}=\sqrt{\frac{3\kB T}{m}}
+\]
+\[
+  \langle \e\rangle=\frac{3}{2}\kB T
+\]
+
+\subsection*{Estadísticas cuánticas}
+\[
+  n_{\vb k}=\frac{1}{z^{-1}e^{\beta\e_{\vb k}}\pm1}
+\]
+\[
+  +:\FD,\qquad -:\BE
+\]
+\[
+  \sum_{\vb k}\to \frac{V}{(2\pi)^3}\int\dd^3k
+\]
+\[
+  n\thermal^3=\begin{cases}f_{3/2}(z)\\g_{3/2}(z)\end{cases},\quad
+  \frac{P\thermal^3}{\kB T}=\begin{cases}f_{5/2}(z)\\g_{5/2}(z)\end{cases}
+\]
+\[
+  f_s(z)=\sum_{\ell=1}^{\infty}(-1)^{\ell+1}\frac{z^\ell}{\ell^s}
+\]
+\[
+  g_s(z)=\sum_{\ell=1}^{\infty}\frac{z^\ell}{\ell^s}
+\]
+\[
+  PV=\frac{2}{3}U\quad\text{(no relativista)}
+\]
+\[
+  \frac{P}{n\kB T}=1\pm\frac{n\thermal^3}{2^{5/2}}+\cdots
+\]
+
+\subsection*{Fermi}
+\[
+  n=\frac{2S+1}{6\pi^2}k_F^3
+\]
+\[
+  \EF=\frac{\hbar^2k_F^2}{2m}
+\]
+\[
+  \kB\TF=\EF
+\]
+\[
+  U_0=\frac{3}{5}N\EF
+\]
+\[
+  P_0=\frac{2}{5}n\EF
+\]
+\[
+  C_V=\frac{\pi^2}{2}N\kB\frac{T}{\TF}
+\]
+\[
+  \mu(T)\simeq \EF\left[1-\frac{\pi^2}{12}\left(\frac{T}{\TF}\right)^2\right]
+\]
+
+\subsection*{Fotones}
+\[
+  \e=pc=\hbar\omega,\qquad \mu=0
+\]
+\[
+  n_p=\frac{1}{e^{\beta pc}-1}
+\]
+\[
+  u(\omega,T)=\frac{\hbar\omega^3}{\pi^2c^3(e^{\hbar\omega/\kB T}-1)}
+\]
+\[
+  \frac{U}{V}=aT^4,\quad a=\frac{\pi^2\kB^4}{15\hbar^3c^3}
+\]
+\[
+  P=\frac{U}{3V},\qquad c_V=4aT^3
+\]
+\[
+  n_\gamma=\frac{2\zeta(3)}{\pi^2}\left(\frac{\kB T}{\hbar c}\right)^3
+\]
+
+\subsection*{Fonones y Debye}
+\[
+  \e=\hbar ck
+\]
+\[
+  g(\omega)=\frac{3V\omega^2}{2\pi^2c^3}
+\]
+\[
+  \omega_D=c(6\pi^2n)^{1/3},\qquad \kB T_D=\hbar\omega_D
+\]
+\[
+  U=\int_0^{\omega_D}\dd\omega\,g(\omega)\frac{\hbar\omega}{e^{\beta\hbar\omega}-1}
+\]
+\[
+  C_V\simeq \frac{12\pi^4}{5}N\kB\left(\frac{T}{T_D}\right)^3
+\]
+\[
+  C_V\to3N\kB\quad(T\gg T_D)
+\]
+
+\subsection*{Condensación BE}
+\[
+  n\thermal^3=g_{3/2}(z),\qquad g_{3/2}(1)=\zeta(3/2)=2.612
+\]
+\[
+  \TC=\frac{2\pi\hbar^2}{m\kB}\left(\frac{n}{\zeta(3/2)}\right)^{2/3}
+\]
+\[
+  \frac{N_0}{N}=1-\left(\frac{T}{\TC}\right)^{3/2},\qquad T<\TC
+\]
+\[
+  P=\frac{\kB T}{\thermal^3}\zeta(5/2),\qquad T<\TC
+\]
+\[
+  \frac{C_V}{N\kB}=\frac{15}{4}\frac{\zeta(5/2)}{\zeta(3/2)}\left(\frac{T}{\TC}\right)^{3/2}
+\]
+
+\end{multicols}
+
+\end{document}
