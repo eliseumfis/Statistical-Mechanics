@@ -1,0 +1,645 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{physics}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+
+\geometry{margin=2cm}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Prueba 2 -- Mecánica Estadística}
+\lhead{Resumen: Teoría Cinética}
+\cfoot{\thepage}
+
+\renewcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\fB}{f_\mathrm{B}}
+\newcommand{\fS}{f_\mathrm{S}}
+\newcommand{\fD}{f_\mathrm{D}}
+\renewcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\kB}{k_\mathrm{B}}
+
+\title{\textbf{Resumen Completo: Teoría Cinética y Hidrodinámica}\\\large Prueba 2 -- Mecánica Estadística}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{Definiciones (3.1)}
+%======================================================================
+
+\subsection{Sistema de muchas partículas}
+
+Consideramos un sistema de $N$ partículas clásicas. El estado microscópico completo queda especificado por las posiciones $\{\mathbf{r}_i\}$ y momentos $\{\mathbf{p}_i\}$ de todas las partículas, es decir, por un punto en el \textbf{espacio de fases} de $6N$ dimensiones:
+\[
+\Gamma = (\mathbf{r}_1,\mathbf{p}_1,\,\mathbf{r}_2,\mathbf{p}_2,\,\dots,\,\mathbf{r}_N,\mathbf{p}_N).
+\]
+
+\subsection{Densidad de probabilidad en el espacio de fases}
+
+Definimos $\rho(\mathbf{r}_1,\mathbf{p}_1,\dots,\mathbf{r}_N,\mathbf{p}_N,t)$ como la densidad de probabilidad de encontrar el sistema en un elemento de volumen del espacio de fases. La condición de normalización es:
+\[
+\int \rho\,\dd\Gamma = 1,
+\]
+donde $\dd\Gamma = \prod_{i=1}^N \dd^3\mathbf{r}_i\,\dd^3\mathbf{p}_i$.
+
+\subsection{Función de distribución reducida}
+
+La función de distribución de $s$ partículas se define como:
+\[
+f^{(s)}(\mathbf{r}_1,\mathbf{p}_1,\dots,\mathbf{r}_s,\mathbf{p}_s,t) = \frac{N!}{(N-s)!}\int \rho\,\dd\Gamma_{N-s},
+\]
+donde se integran sobre las posiciones y momentos de las $N-s$ partículas restantes. Los casos más importantes son:
+\begin{itemize}
+    \item $s=1$: función de distribión monopartícula $f(\mathbf{r},\mathbf{p},t)$.
+    \item $s=2$: función de distribión de dos partículas $f^{(2)}(\mathbf{r}_1,\mathbf{p}_1,\mathbf{r}_2,\mathbf{p}_2,t)$.
+\end{itemize}
+
+\subsection{Valor esperado de una observable}
+
+Para un observable $O(\Gamma)$, el valor esperado es:
+\[
+\langle O \rangle = \int O\,\rho\,\dd\Gamma.
+\]
+La evolución temporal de cualquier observable satisface:
+\[
+\frac{\dd}{\dd t}\langle O \rangle = \left\langle \frac{\partial O}{\partial t} + \{O,H\}\right\rangle,
+\]
+donde $\{,\}$ es el corchete de Poisson y $H$ es el Hamiltoniano.
+
+%======================================================================
+\section{Teorema de Liouville (3.2)}
+%======================================================================
+
+\subsection{Enunciado}
+
+\textbf{Teorema de Liouville:} La densidad de probabilidad $\rho$ se mueve como una partícula hipotética en el espacio de fases; es decir, su derivada material es nula:
+\[
+\frac{\dd \rho}{\dd t} = \frac{\partial \rho}{\partial t} + \{\rho,H\} = 0.
+\]
+
+\subsection{Derivación paso a paso}
+
+\textbf{Paso 1: Ecuación de continuidad en el espacio de fases.}
+
+La condición de conservación de probabilidad en el espacio de fases es una ecuación de continuidad:
+\[
+\frac{\partial \rho}{\partial t} + \nabla_\Gamma \cdot (\rho\,\dot{\Gamma}) = 0,
+\]
+donde $\dot{\Gamma} = (\dot{\mathbf{r}}_1,\dot{\mathbf{p}}_1,\dots,\dot{\mathbf{r}}_N,\dot{\mathbf{p}}_N)$ es el ``vector velocidad'' en el espacio de fases.
+
+\textbf{Paso 2: Expansión de la divergencia.}
+
+Expandimos la divergencia:
+\[
+\nabla_\Gamma \cdot (\rho\,\dot{\Gamma}) = \sum_{i=1}^N \left(\dot{\mathbf{r}}_i \cdot \nabla_{\mathbf{r}_i}\rho + \dot{\mathbf{p}}_i \cdot \nabla_{\mathbf{p}_i}\rho\right) + \rho\sum_{i=1}^N\left(\nabla_{\mathbf{r}_i}\cdot\dot{\mathbf{r}}_i + \nabla_{\mathbf{p}_i}\cdot\dot{\mathbf{p}}_i\right).
+\]
+
+\textbf{Paso 3: Uso de las ecuaciones de Hamilton.}
+
+De las ecuaciones de movimiento de Hamilton:
+\[
+\dot{\mathbf{r}}_i = \frac{\partial H}{\partial \mathbf{p}_i}, \qquad \dot{\mathbf{p}}_i = -\frac{\partial H}{\partial \mathbf{r}_i}.
+\]
+Calculamos la divergencia del campo de velocidades:
+\[
+\nabla_{\mathbf{r}_i}\cdot\dot{\mathbf{r}}_i = \nabla_{\mathbf{r}_i}\cdot\frac{\partial H}{\partial \mathbf{p}_i} = \frac{\partial^2 H}{\partial \mathbf{r}_i\partial \mathbf{p}_i},
+\]
+\[
+\nabla_{\mathbf{p}_i}\cdot\dot{\mathbf{p}}_i = \nabla_{\mathbf{p}_i}\cdot\left(-\frac{\partial H}{\partial \mathbf{r}_i}\right) = -\frac{\partial^2 H}{\partial \mathbf{p}_i\partial \mathbf{r}_i}.
+\]
+Sumando ambas contribuciones:
+\[
+\nabla_{\mathbf{r}_i}\cdot\dot{\mathbf{r}}_i + \nabla_{\mathbf{p}_i}\cdot\dot{\mathbf{p}}_i = 0.
+\]
+
+\textbf{Paso 4: Resultado final.}
+
+La divergencia del campo de velocidades se anula ($\nabla_\Gamma \cdot \dot{\Gamma} = 0$), por lo tanto:
+\[
+\frac{\partial \rho}{\partial t} + \sum_{i=1}^N\left(\frac{\partial H}{\partial \mathbf{p}_i}\cdot\nabla_{\mathbf{r}_i}\rho - \frac{\partial H}{\partial \mathbf{r}_i}\cdot\nabla_{\mathbf{p}_i}\rho\right) = 0,
+\]
+que es exactamente:
+\[
+\boxed{\frac{\dd\rho}{\dd t} = \frac{\partial\rho}{\partial t} + \{\rho,H\} = 0.}
+\]
+
+\subsection{Consecuencia: invarianza del volumen (Teorema de Liouville)}
+
+Si integramos $\rho$ sobre una región $R_0$ del espacio de fases que se mueve con el flujo, el volumen de esa región es conservado. En particular, si $\rho$ es constante sobre una superficie de energía constante $H=E$, entonces $\rho$ se conserva a lo largo de las trayectorias.
+
+\subsection{Aplicación: $\dd\langle O\rangle/\dd t = \langle\{O,H\}\rangle$}
+
+Para un observable $O$ que no depende explícitamente del tiempo, usando el teorema de Liouville:
+\[
+\frac{\dd\langle O\rangle}{\dd t} = \int O\,\frac{\partial\rho}{\partial t}\,\dd\Gamma = -\int O\,\{\rho,H\}\,\dd\Gamma.
+\]
+Integrando por partes y usando que los términos de borde se anulan (las funciones de distribución decaen a cero en el infinito del espacio de fases), y la conservación del volumen en el espacio de fases ($\nabla_\Gamma \cdot \dot\Gamma = 0$), obtenemos:
+\[
+\boxed{\frac{\dd\langle O\rangle}{\dd t} = \langle\{O,H\}\rangle.}
+\]
+
+%======================================================================
+\section{Jerarquía BBGKY (3.3)}
+%======================================================================
+
+\subsection{Derivación de la ecuación de movimiento para $f^{(s)}$}
+
+Partimos de la definición:
+\[
+f^{(s)}(\mathbf{r}_1,\mathbf{p}_1,\dots,\mathbf{r}_s,\mathbf{p}_s,t) = \frac{N!}{(N-s)!}\int \rho\,\dd\Gamma_{N-s}.
+\]
+Tomamos la derivada temporal:
+\[
+\frac{\partial f^{(s)}}{\partial t} = \frac{N!}{(N-s)!}\int \frac{\partial\rho}{\partial t}\,\dd\Gamma_{N-s}.
+\]
+Usando $\partial\rho/\partial t = -\{\rho,H\}$ (de Liouville):
+\[
+\frac{\partial f^{(s)}}{\partial t} = -\frac{N!}{(N-s)!}\int \{\rho,H\}\,\dd\Gamma_{N-s}.
+\]
+
+Ahora expandimos el corchete de Poisson en dos partes: las contribuciones de las primeras $s$ partículas y las de las $N-s$ restantes:
+\[
+\{\rho,H\} = \sum_{i=1}^s \left(\frac{\partial H}{\partial \mathbf{p}_i}\cdot\frac{\partial \rho}{\partial \mathbf{r}_i} - \frac{\partial H}{\partial \mathbf{r}_i}\cdot\frac{\partial \rho}{\partial \mathbf{p}_i}\right) + \sum_{i=s+1}^N \left(\frac{\partial H}{\partial \mathbf{p}_i}\cdot\frac{\partial \rho}{\partial \mathbf{r}_i} - \frac{\partial H}{\partial \mathbf{r}_i}\cdot\frac{\partial \rho}{\partial \mathbf{p}_i}\right).
+\]
+
+Para las partículas $i=s+1,\dots,N$, integramos por partes. Los términos de borde se anulan (las funciones de distribución decaen en el infinito), y la conservación del volumen en el espacio de fases nos da:
+\[
+\frac{\partial f^{(s)}}{\partial t} + \sum_{i=1}^s \left(\frac{\partial H}{\partial \mathbf{p}_i}\cdot\frac{\partial f^{(s)}}{\partial \mathbf{r}_i} - \frac{\partial H}{\partial \mathbf{r}_i}\cdot\frac{\partial f^{(s)}}{\partial \mathbf{p}_i}\right) = \text{términos de colisión}.
+\]
+
+\subsection{Ecuación exacta para $f^{(s)}$}
+
+La ecuación resultante es:
+\[
+\boxed{\frac{\partial f^{(s)}}{\partial t} + \sum_{i=1}^s \left(\frac{\partial H}{\partial \mathbf{p}_i}\cdot\nabla_{\mathbf{r}_i} - \frac{\partial H}{\partial \mathbf{r}_i}\cdot\nabla_{\mathbf{p}_i}\right) f^{(s)} = \sum_{i=1}^s\int\left(\nabla_{\mathbf{r}_i}V(|\mathbf{r}_i-\mathbf{r}_{s+1}|)\cdot\nabla_{\mathbf{p}_i}\right) f^{(s+1)}\,\dd\Gamma_{s+1}.}
+\]
+
+\subsection{Interpretación: la jerarquía BBGKY}
+
+\begin{itemize}
+    \item La ecuación para $f^{(s)}$ involucra a $f^{(s+1)}$: las ecuaciones están \textbf{acopladas} en una jerarquía.
+    \item No se puede resolver $f^{(1)}$ sin conocer $f^{(2)}$, ni $f^{(2)}$ sin conocer $f^{(3)}$, etc.
+    \item Para resolver la jerarquía, se necesita un \textbf{ansatz de cierre}, por ejemplo: $f^{(2)} \approx f^{(1)}f^{(1)}$ (molecular chaos / Stosszahlansatz).
+\end{itemize}
+
+%======================================================================
+\section{Ecuación de Boltzmann (3.4)}
+%======================================================================
+
+\subsection{Supuestos (Stosszahlansatz)}
+
+La ecuación de Boltzmann se obtiene de la jerarquía BBGKY bajo los siguientes supuestos:
+\begin{enumerate}
+    \item \textbf{Molecular chaos (Stosszahlansatz):} Las partículas que colisionan no están correlacionadas previamente:
+    \[
+    f^{(2)}(\mathbf{r}_1,\mathbf{p}_1,\mathbf{r}_2,\mathbf{p}_2,t) \approx f(\mathbf{r}_1,\mathbf{p}_1,t)\,f(\mathbf{r}_2,\mathbf{p}_2,t).
+    \]
+    \item \textbf{Alcance corto de la interacción:} El potencial de interacción $V$ es de corto alcance, de modo que las colisiones son binarias y localizadas.
+    \item \textbf{Cuasi-neutralidad:} La densidad es baja de modo que las colisiones son poco frecuentes y los tiempos entre colisiones son mucho mayores que el tiempo de una colisión individual.
+\end{enumerate}
+
+\subsection{Forma integral de la ecuación de Boltzmann}
+
+\[
+\boxed{\frac{\partial f}{\partial t} + \frac{\mathbf{p}}{m}\cdot\nabla_{\mathbf{r}} f + \mathbf{F}\cdot\nabla_{\mathbf{p}} f = \int\left[f'f'_1 - ff_1\right]g\,\sigma(\Omega)\,\dd\Omega\,\dd^3\mathbf{p}_1,}
+\]
+donde:
+\begin{itemize}
+    \item $f \equiv f(\mathbf{r},\mathbf{p},t)$, $f_1 \equiv f(\mathbf{r},\mathbf{p}_1,t)$, $f' \equiv f(\mathbf{r},\mathbf{p}',t)$, $f'_1 \equiv f(\mathbf{r},\mathbf{p}'_1,t)$.
+    \item $\mathbf{p}'$ y $\mathbf{p}'_1$ son los momentos después de la colisión.
+    \item $g = |\mathbf{v}_1 - \mathbf{v}|$ es la velocidad relativa.
+    \item $\sigma(\Omega)$ es la sección eficaz diferencial de dispersión.
+    \item La integral es sobre el momento $\mathbf{p}_1$ y el ángulo sólido $\Omega$.
+\end{itemize}
+
+\subsection{Conservación en colisiones binarias}
+
+En cada colisión binaria se conservan el momento y la energía:
+\[
+\mathbf{p} + \mathbf{p}_1 = \mathbf{p}' + \mathbf{p}'_1, \qquad \frac{p^2}{2m} + \frac{p_1^2}{2m} = \frac{p'^2}{2m} + \frac{p'^2_1}{2m}.
+\]
+
+%======================================================================
+\section{Teorema H e irreversibilidad (3.5)}
+%======================================================================
+
+\subsection{Definición de la función H}
+
+\[
+H(t) = \int f(\mathbf{r},\mathbf{p},t)\,\ln f(\mathbf{r},\mathbf{p},t)\,\dd^3\mathbf{r}\,\dd^3\mathbf{p}.
+\]
+
+\subsection{Demostración de que $\dd H/\dd t \leq 0$}
+
+Tomamos la derivada temporal:
+\[
+\frac{\dd H}{\dd t} = \int (1 + \ln f)\,\frac{\partial f}{\partial t}\,\dd^3\mathbf{r}\,\dd^3\mathbf{p}.
+\]
+Sustituimos $\partial f/\partial t$ de la ecuación de Boltzmann:
+\[
+\frac{\dd H}{\dd t} = \int (1+\ln f)\left[-\frac{\mathbf{p}}{m}\cdot\nabla_{\mathbf{r}} f - \mathbf{F}\cdot\nabla_{\mathbf{p}} f\right]\dd^3\mathbf{r}\,\dd^3\mathbf{p} + \int (1+\ln f)\,C[f]\,\dd^3\mathbf{r}\,\dd^3\mathbf{p},
+\]
+donde $C[f]$ es el operador de colisión.
+
+El primer término (transporte) se anula tras integrar por partes (asumiendo condiciones de borde apropiadas). El término de colisión queda:
+\[
+\frac{\dd H}{\dd t} = \int (1+\ln f)\,C[f]\,\dd^3\mathbf{r}\,\dd^3\mathbf{p}.
+\]
+Expandiendo la integral de colisión y usando el intercambio de las etiquetas $1 \leftrightarrow 2$ (o $p \leftrightarrow p_1$, $p' \leftrightarrow p'_1$):
+\[
+\frac{\dd H}{\dd t} = \frac{1}{4}\int \left[\ln(ff_1) - \ln(f'f'_1)\right]\left[f'f'_1 - ff_1\right]g\,\sigma(\Omega)\,\dd\Omega\,\dd^3\mathbf{p}\,\dd^3\mathbf{p}_1.
+\]
+
+El integrando tiene la forma $(x - y)(\ln x - \ln y)$ con $x = f'f'_1$ y $y = ff_1$. Como la función $(x-y)(\ln x - \ln y) \geq 0$ para todo $x,y > 0$, obtenemos:
+\[
+\boxed{\frac{\dd H}{\dd t} \leq 0.}
+\]
+
+\subsection{Significado físico}
+\begin{itemize}
+    \item La igualdad se alcanza solo cuando $f'f'_1 = ff_1$, es decir, en \textbf{equilibrio}.
+    \item El teorema H establece una \textbf{flecha del tiempo}: la irreversibilidad emerge del Stosszahlansatz, no de las leyes microscópicas.
+    \item El equilibrio termodinámico corresponde al \textbf{máximo de entropía} y al \textbf{mínimo de $H$}.
+\end{itemize}
+
+%======================================================================
+\section{Propiedades del equilibrio (3.6)}
+%======================================================================
+
+\subsection{Distribución de Maxwell-Boltzmann}
+
+En equilibrio ($\partial f/\partial t = 0$ y $C[f] = 0$), la distribución de equilibrio es:
+\[
+\boxed{f_\mathrm{MB}(\mathbf{p}) = n\left(\frac{\beta}{2\pi m}\right)^{3/2}\exp\left(-\frac{\beta p^2}{2m}\right),}
+\]
+donde $\beta = 1/(\kB T)$ y $n = N/V$ es la densidad numérica.
+
+\subsection{Distribución de momentos}
+
+La distribución de momentos se obtiene integrando sobre las posiciones:
+\[
+f(p)\,\dd^3\mathbf{p} = 4\pi n\left(\frac{\beta}{2\pi m}\right)^{3/2}p^2\,e^{-\beta p^2/(2m)}\,\dd p.
+\]
+
+\subsection{Velocidad más probable, media y RMS}
+
+\begin{align}
+v_\mathrm{mp} &= \sqrt{\frac{2}{\beta m}} = \sqrt{\frac{2\kB T}{m}}, \\
+\langle v \rangle &= \sqrt{\frac{8}{\pi\beta m}} = \sqrt{\frac{8\kB T}{\pi m}}, \\
+v_\mathrm{rms} &= \sqrt{\frac{3}{\beta m}} = \sqrt{\frac{3\kB T}{m}}.
+\end{align}
+
+\subsection{Energía cinética media}
+
+\[
+\left\langle \frac{p^2}{2m}\right\rangle = \frac{3}{2}\kB T.
+\]
+
+\subsection{Colisión entre distribuciones}
+
+Si en un instante dado la distribución es $f_0$ (no necesariamente de equilibrio), después de muchas colisiones la distribución converge a la de Maxwell-Boltzmann $f_\mathrm{MB}$ con la misma energía cinética promedio.
+
+%======================================================================
+\section{Leyes de conservación (3.7)}
+%======================================================================
+
+\subsection{Conservación de masa (3.7.1)}
+
+\subsubsection{Definición de densidad numérica y velocidad macroscópica}
+
+La densidad numérica es:
+\[
+n(\mathbf{r},t) = \int f(\mathbf{r},\mathbf{p},t)\,\dd^3\mathbf{p}.
+\]
+La velocidad macroscópica (velocidad del centro de masas) es:
+\[
+\mathbf{u}(\mathbf{r},t) = \frac{1}{n}\int \frac{\mathbf{p}}{m}f(\mathbf{r},\mathbf{p},t)\,\dd^3\mathbf{p}.
+\]
+
+\subsubsection{Derivación de la ecuación de continuidad}
+
+Multiplicamos la ecuación de Boltzmann por $m$ e integramos sobre $\dd^3\mathbf{p}$:
+\[
+m\int\frac{\partial f}{\partial t}\,\dd^3\mathbf{p} + m\int\frac{\mathbf{p}}{m}\cdot\nabla_{\mathbf{r}} f\,\dd^3\mathbf{p} = m\int C[f]\,\dd^3\mathbf{p}.
+\]
+
+\textbf{Primer término:}
+\[
+m\int\frac{\partial f}{\partial t}\,\dd^3\mathbf{p} = m\frac{\partial}{\partial t}\int f\,\dd^3\mathbf{p} = m\frac{\partial n}{\partial t} = \frac{\partial\rho}{\partial t},
+\]
+donde $\rho = mn$ es la densidad de masa.
+
+\textbf{Segundo término:} Integramos por partes en el momento. El término de borde se anula (las partículas con $p \to \infty$ contribuyen con peso nulo):
+\[
+m\int \frac{p_j}{m}\frac{\partial f}{\partial r_j}\,\dd^3\mathbf{p} = \frac{\partial}{\partial r_j}\int p_j f\,\dd^3\mathbf{p} = \frac{\partial}{\partial r_j}(mn u_j) = \frac{\partial(\rho u_j)}{\partial r_j} = \nabla\cdot(\rho\mathbf{u}).
+\]
+
+\textbf{Término de colisión:} Se anula porque el operador de colisión conserva el número de partículas:
+\[
+m\int C[f]\,\dd^3\mathbf{p} = 0.
+\]
+
+\textbf{Resultado:}
+\[
+\boxed{\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\mathbf{u}) = 0.}
+\]
+
+\subsection{Conservación de momento lineal (3.7.2)}
+
+\subsubsection{Definición de tensor de presión}
+
+El tensor de presión (simétrico) se define como:
+\[
+P_{ij} = \int \frac{p'_i p'_j}{m}f(\mathbf{r},\mathbf{p},t)\,\dd^3\mathbf{p},
+\]
+donde $\mathbf{p}' = \mathbf{p} - m\mathbf{u}$ es el momento relativo al centro de masas.
+
+\subsubsection{Derivación de la ecuación de momento}
+
+Multiplicamos la ecuación de Boltzmann por $p_i$ e integramos sobre $\dd^3\mathbf{p}$:
+\[
+\int p_i\frac{\partial f}{\partial t}\,\dd^3\mathbf{p} + \int p_i\frac{p_j}{m}\frac{\partial f}{\partial r_j}\,\dd^3\mathbf{p} = \int p_i\,C[f]\,\dd^3\mathbf{p}.
+\]
+
+\textbf{Primer término:}
+\[
+\int p_i\frac{\partial f}{\partial t}\,\dd^3\mathbf{p} = \frac{\partial}{\partial t}\int p_i f\,\dd^3\mathbf{p} = \frac{\partial}{\partial t}(mn u_i) = \frac{\partial(\rho u_i)}{\partial t}.
+\]
+
+\textbf{Segundo término:} Integramos por partes y usando $\partial p_i/\partial r_j = 0$:
+\[
+\int p_i\frac{p_j}{m}\frac{\partial f}{\partial r_j}\,\dd^3\mathbf{p} = \frac{\partial}{\partial r_j}\int \frac{p_i p_j}{m}f\,\dd^3\mathbf{p} = \frac{\partial}{\partial r_j}\left[P_{ij} + \rho u_i u_j\right].
+\]
+
+\textbf{Término de colisión:} Se anula porque el momento se conserva en cada colisión binaria:
+\[
+\int p_i\,C[f]\,\dd^3\mathbf{p} = 0.
+\]
+
+\textbf{Resultado (ecuación de Euler):}
+\[
+\boxed{\frac{\partial(\rho u_i)}{\partial t} + \frac{\partial}{\partial r_j}\left[P_{ij} + \rho u_i u_j\right] = 0.}
+\]
+
+En notación vectorial:
+\[
+\frac{\partial(\rho\mathbf{u})}{\partial t} + \nabla\cdot(\overleftrightarrow{P} + \rho\mathbf{u}\mathbf{u}) = 0.
+\]
+
+\subsection{Ondas de sonido (3.7.3)}
+
+\subsubsection{Perturbación lineal}
+
+Asumimos una perturbación pequeña sobre el equilibrio:
+\[
+n = n_0 + \delta n,\quad \mathbf{u} = \mathbf{u}_0 + \delta\mathbf{u},\quad T = T_0 + \delta T,
+\]
+con $\delta n \ll n_0$, $|\delta\mathbf{u}| \ll v_\mathrm{th}$, $\delta T \ll T_0$.
+
+La ecuación de estado ideal $P = nk_BT$ para perturbaciones isotérmicas da:
+\[
+\delta P = \left(\frac{\partial P}{\partial n}\right)_T \delta n = \frac{k_BT_0}{v}\delta n,
+\]
+donde $v = 1/n_0$ es el volumen específico.
+
+\subsubsection{Ecuación de onda}
+
+Linealizando las ecuaciones de conservación de masa y momento, y asumiendo proceso isotérmico, se obtiene la ecuación de onda:
+\[
+\boxed{\frac{\partial^2(\delta n)}{\partial t^2} = c_s^2\,\nabla^2(\delta n),}
+\]
+con velocidad de sonido:
+\[
+c_s = \sqrt{\frac{k_BT_0}{m}}.
+\]
+
+\subsubsection{Solución: ondas planas}
+
+Las soluciones son ondas planas:
+\[
+\delta n \propto e^{\ii(\mathbf{k}\cdot\mathbf{r} - \omega t)},
+\]
+con relación de dispersión lineal $\omega = c_s k$.
+
+%======================================================================
+\section{Difusión, conducción, viscosidad y Navier-Stokes (3.8)}
+%======================================================================
+
+\subsection{Ecuación de difusión (3.8.1)}
+
+\subsubsection{Derivación desde la ecuación de Boltzmann}
+
+Asumimos una perturbación suave de la distribución de equilibrio:
+\[
+f = f_\mathrm{MB}\left(1 + \Phi(\mathbf{r},\mathbf{p},t)\right),
+\]
+con $\Phi \ll 1$. Sustituyendo en la ecuación de Boltzmann y linealizando:
+\[
+\frac{\partial\Phi}{\partial t} + \frac{\mathbf{p}}{m}\cdot\nabla\Phi = C[\Phi].
+\]
+
+Para la difusión, consideramos gradientes espaciales lentos. La solución perturbativa con la condición de que no haya flujo neto de partículas en el marco local ($\mathbf{u} = 0$) da:
+\[
+\Phi = -\tau\frac{\mathbf{p}}{m}\cdot\frac{\nabla n}{n},
+\]
+donde $\tau$ es el tiempo medio entre colisiones.
+
+\subsubsection{Flujo de partículas y ecuación de difusión}
+
+El flujo de partículas es:
+\[
+\mathbf{j} = \int \frac{\mathbf{p}}{m}f\,\dd^3\mathbf{p} = -D\nabla n,
+\]
+con coeficiente de difusión:
+\[
+D = \frac{1}{3}\langle v^2\rangle\tau = \frac{\kB T}{m}\tau.
+\]
+La ecuación de continuidad $\partial n/\partial t + \nabla\cdot\mathbf{j} = 0$ da la \textbf{ecuación de difusión}:
+\[
+\boxed{\frac{\partial n}{\partial t} = D\,\nabla^2 n.}
+\]
+
+\subsection{Conducción de calor (3.8.2)}
+
+\subsubsection{Ley de Fourier}
+
+El flujo de calor es:
+\[
+\mathbf{Q} = \int \frac{p^2}{2m}\frac{\mathbf{p}}{m}f\,\dd^3\mathbf{p} = -\kappa\nabla T,
+\]
+con coeficiente de conducción térmica:
+\[
+\boxed{\kappa = \frac{1}{3}n\langle v^2\rangle\tau\,c_v = \frac{nk_BT}{m}\tau\,c_v,}
+\]
+donde $c_v$ es el calor específico por partícula.
+
+\subsection{Viscosidad (3.8.3)}
+
+\subsubsection{Ley de Newton para la viscosidad}
+
+La viscosidad de corte aparece en el tensor de presión cuando hay gradientes de velocidad:
+\[
+P_{ij} = P_0\delta_{ij} - \eta\left(\frac{\partial u_i}{\partial r_j} + \frac{\partial u_j}{\partial r_i} - \frac{2}{3}\delta_{ij}\nabla\cdot\mathbf{u}\right) - \zeta\delta_{ij}\nabla\cdot\mathbf{u},
+\]
+donde:
+\begin{itemize}
+    \item $\eta$ es la \textbf{viscosidad dinámica} (corte).
+    \item $\zeta$ es la \textbf{segunda coeficiente de viscosidad} (expansión).
+\end{itemize}
+
+El coeficiente de viscosidad es:
+\[
+\boxed{\eta = \frac{1}{3}nm\langle v^2\rangle\tau = nk_BT\tau.}
+\]
+
+\subsection{Ecuaciones de Navier-Stokes (3.8.4)}
+
+\subsubsection{Derivación completa}
+
+Combinamos las ecuaciones de conservación de masa, momento y la ecuación de estado, con el tensor de presión que incluye viscosidad:
+
+\textbf{Ecuación de continuidad:}
+\[
+\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\mathbf{u}) = 0.
+\]
+
+\textbf{Ecuación de Navier-Stokes (momento lineal):}
+\[
+\boxed{\rho\left(\frac{\partial\mathbf{u}}{\partial t} + \mathbf{u}\cdot\nabla\mathbf{u}\right) = -\nabla P + \eta\nabla^2\mathbf{u} + \left(\zeta + \frac{\eta}{3}\right)\nabla(\nabla\cdot\mathbf{u}) + \mathbf{f}_\mathrm{ext}.}
+\]
+
+\subsubsection{Interpretación de cada término}
+\begin{itemize}
+    \item $\rho(\partial\mathbf{u}/\partial t + \mathbf{u}\cdot\nabla\mathbf{u})$: aceleración de un fluido (inercial + advectiva).
+    \item $-\nabla P$: fuerza debida al gradiente de presión.
+    \item $\eta\nabla^2\mathbf{u}$: difusión de momento (fricción viscosa).
+    \item $(\zeta + \eta/3)\nabla(\nabla\cdot\mathbf{u})$: término de compresibilidad.
+    \item $\mathbf{f}_\mathrm{ext}$: fuerzas externas (gravedad, etc.).
+\end{itemize}
+
+\subsubsection{Número de Reynolds}
+
+El número adimensional que controla la transición laminar-turbulento es:
+\[
+Re = \frac{\rho U L}{\eta},
+\]
+donde $U$ es la velocidad característica y $L$ la escala espacial del flujo.
+
+%======================================================================
+\newpage
+\section*{FORMULARIO}
+\addcontentsline{toc}{section}{Formulario}
+%======================================================================
+
+\begin{center}
+\LARGE\textbf{Fórmulas Esenciales}
+\end{center}
+
+\subsection{Espacio de fases y distribuciones}
+\begin{align}
+\Gamma &= (\mathbf{r}_1,\mathbf{p}_1,\dots,\mathbf{r}_N,\mathbf{p}_N) \in \mathbb{R}^{6N} \\
+\int \rho\,\dd\Gamma &= 1 \\
+\dd\Gamma &= \prod_{i=1}^N \dd^3\mathbf{r}_i\,\dd^3\mathbf{p}_i
+\end{align}
+
+\subsection{Función de distribución reducida}
+\[
+f^{(s)} = \frac{N!}{(N-s)!}\int \rho\,\dd\Gamma_{N-s}
+\]
+
+\subsection{Teorema de Liouville}
+\[
+\frac{\dd\rho}{\dd t} = \frac{\partial\rho}{\partial t} + \{\rho,H\} = 0
+\]
+\[
+\frac{\dd\langle O\rangle}{\dd t} = \langle\{O,H\}\rangle
+\]
+
+\subsection{Corchete de Poisson}
+\[
+\{A,B\} = \sum_{i=1}^N\left(\frac{\partial A}{\partial \mathbf{r}_i}\cdot\frac{\partial B}{\partial \mathbf{p}_i} - \frac{\partial A}{\partial \mathbf{p}_i}\cdot\frac{\partial B}{\partial \mathbf{r}_i}\right)
+\]
+
+\subsection{Jerarquía BBGKY}
+\[
+\frac{\partial f^{(s)}}{\partial t} + \sum_{i=1}^s \dot{\Gamma}_i\cdot\nabla_i f^{(s)} = \sum_{i=1}^s\int \frac{\partial V_{i,s+1}}{\partial \mathbf{r}_i}\cdot\frac{\partial}{\partial \mathbf{p}_i}f^{(s+1)}\,\dd\Gamma_{s+1}
+\]
+
+\subsection{Ecuación de Boltzmann}
+\[
+\frac{\partial f}{\partial t} + \frac{\mathbf{p}}{m}\cdot\nabla_{\mathbf{r}} f + \mathbf{F}\cdot\nabla_{\mathbf{p}} f = \int\left[f'f'_1 - ff_1\right]g\,\sigma(\Omega)\,\dd\Omega\,\dd^3\mathbf{p}_1
+\]
+
+\subsection{Conservación en colisiones}
+\[
+\mathbf{p} + \mathbf{p}_1 = \mathbf{p}' + \mathbf{p}'_1, \qquad \frac{p^2}{2m} + \frac{p_1^2}{2m} = \frac{p'^2}{2m} + \frac{p'^2_1}{2m}
+\]
+
+\subsection{Teorema H}
+\[
+H = \int f\ln f\,\dd^3\mathbf{r}\,\dd^3\mathbf{p}, \qquad \frac{\dd H}{\dd t} \leq 0
+\]
+
+\subsection{Distribución de Maxwell-Boltzmann}
+\[
+f_\mathrm{MB}(\mathbf{p}) = n\left(\frac{\beta}{2\pi m}\right)^{3/2}e^{-\beta p^2/(2m)}, \qquad \beta = \frac{1}{\kB T}
+\]
+
+\subsection{Velocidades características}
+\[
+v_\mathrm{mp} = \sqrt{\frac{2\kB T}{m}}, \quad \langle v\rangle = \sqrt{\frac{8\kB T}{\pi m}}, \quad v_\mathrm{rms} = \sqrt{\frac{3\kB T}{m}}
+\]
+
+\subsection{Densidad y velocidad macroscópica}
+\[
+n = \int f\,\dd^3\mathbf{p}, \qquad \mathbf{u} = \frac{1}{n}\int\frac{\mathbf{p}}{m}f\,\dd^3\mathbf{p}
+\]
+
+\subsection{Tensor de presión}
+\[
+P_{ij} = \int \frac{p'_i p'_j}{m}f\,\dd^3\mathbf{p}, \qquad \mathbf{p}' = \mathbf{p} - m\mathbf{u}
+\]
+
+\subsection{Leyes de conservación}
+\begin{align}
+\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\mathbf{u}) &= 0 \quad \text{(masa)} \\
+\frac{\partial(\rho u_i)}{\partial t} + \frac{\partial}{\partial r_j}\left[P_{ij} + \rho u_i u_j\right] &= 0 \quad \text{(momento)}
+\end{align}
+
+\subsection{Velocidad de sonido}
+\[
+c_s = \sqrt{\frac{\kB T}{m}}
+\]
+
+\subsection{Coeficientes de transporte}
+\begin{align}
+D &= \frac{\kB T}{m}\tau \quad \text{(difusión)} \\
+\kappa &= \frac{nk_BT}{m}\tau\,c_v \quad \text{(conducción)} \\
+\eta &= nk_BT\tau \quad \text{(viscosidad)}
+\end{align}
+
+\subsection{Ecuación de Navier-Stokes}
+\[
+\rho\left(\frac{\partial\mathbf{u}}{\partial t} + \mathbf{u}\cdot\nabla\mathbf{u}\right) = -\nabla P + \eta\nabla^2\mathbf{u} + \left(\zeta + \frac{\eta}{3}\right)\nabla(\nabla\cdot\mathbf{u}) + \mathbf{f}_\mathrm{ext}
+\]
+
+\subsection{Número de Reynolds}
+\[
+Re = \frac{\rho U L}{\eta}
+\]
+
+\end{document}
